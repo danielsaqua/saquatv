@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -53,6 +54,9 @@ import com.saquatv.app.data.Series
 import com.saquatv.app.ui.ScreenHeader
 import com.saquatv.app.ui.components.AppIcon
 import com.saquatv.app.ui.components.Chip
+import com.saquatv.app.ui.components.FitText
+import com.saquatv.app.ui.components.KeyHint
+import com.saquatv.app.ui.components.cleanCategory
 import com.saquatv.app.ui.components.Focusable
 import com.saquatv.app.ui.components.PosterArt
 import com.saquatv.app.ui.components.SaquaButton
@@ -122,6 +126,7 @@ fun MoviesScreen(vm: AppViewModel) {
         else vm.play(PlayRequest(listOf(vm.moviePlayable(m)), 0, live = false))
     }
 
+    var focusedMovie by remember { mutableStateOf<Movie?>(null) }
     val hero = remember(movies) { movies.firstOrNull { it.entry.logo.isNotBlank() } ?: movies.firstOrNull() }
     val showHero = query.isEmpty() && hero != null
     val gridState = rememberLazyGridState()
@@ -143,9 +148,16 @@ fun MoviesScreen(vm: AppViewModel) {
                 onlyFavs = onlyFavs, onFavs = { onlyFavs = !onlyFavs },
                 categories = lib.movieCategories.map { it.name }, category = category, onCategory = { category = it },
             )
+            FocusInfoBar(
+                focusedMovie?.let { m ->
+                    Triple(m.title, listOfNotNull(m.year.takeIf { it > 0 }?.toString(), cleanCategory(m.entry.group)).joinToString(" · "),
+                        if (vm.resumePositionFor(m.entry.url) > 0) "OK continua de onde parou" else "OK assiste")
+                },
+                favorite = focusedMovie?.let { it.id in favs } == true,
+            )
             LazyVerticalGrid(
                 state = gridState,
-                columns = GridCells.Fixed(7),
+                columns = GridCells.Fixed(6),
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
                 contentPadding = PaddingValues(start = 4.dp, end = 4.dp, top = 6.dp, bottom = 24.dp),
@@ -170,6 +182,8 @@ fun MoviesScreen(vm: AppViewModel) {
                         caption = listOfNotNull(m.year.takeIf { it > 0 }?.toString()).joinToString().ifEmpty { m.entry.group },
                         badge = null, favorite = m.id in favs,
                         onClick = { open(m) }, onLong = { vm.toggleFavorite(m.id) },
+                        onFocus = { focusedMovie = m },
+                        progress = vm.resumeProgress(m.entry.url),
                     )
                 }
             }
@@ -199,6 +213,7 @@ fun SeriesScreen(vm: AppViewModel) {
     val favs = vm.favorites
     val nf = remember { NumberFormat.getIntegerInstance(Locale("pt", "BR")) }
 
+    var focusedSeries by remember { mutableStateOf<Series?>(null) }
     val shows by produceState(emptyList<Series>(), lib, category, query, year, sort, onlyFavs, favs) {
         if (query.isNotEmpty()) delay(200)
         value = withContext(Dispatchers.Default) {
@@ -232,9 +247,15 @@ fun SeriesScreen(vm: AppViewModel) {
             onlyFavs = onlyFavs, onFavs = { onlyFavs = !onlyFavs },
             categories = lib.seriesCategories.map { it.name }, category = category, onCategory = { category = it },
         )
+        FocusInfoBar(
+            focusedSeries?.let { s ->
+                Triple(s.name, listOfNotNull(s.year.takeIf { it > 0 }?.toString(), cleanCategory(s.group)).joinToString(" · "), "OK abre temporadas e episódios")
+            },
+            favorite = focusedSeries?.let { it.id in favs } == true,
+        )
         LazyVerticalGrid(
             state = gridState,
-            columns = GridCells.Fixed(7),
+            columns = GridCells.Fixed(6),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
             contentPadding = PaddingValues(start = 4.dp, end = 4.dp, top = 6.dp, bottom = 24.dp),
@@ -249,6 +270,7 @@ fun SeriesScreen(vm: AppViewModel) {
                     badge = when (s.seasons.size) { 0 -> null; 1 -> "1 temporada"; else -> "${s.seasons.size} temporadas" },
                     favorite = s.id in favs,
                     onClick = { vm.navigate(Screen.SeriesDetail(s.key)) }, onLong = { vm.toggleFavorite(s.id) },
+                    onFocus = { focusedSeries = s },
                 )
             }
         }
@@ -271,7 +293,27 @@ private fun FilterBar(
         Box(Modifier.width(1.dp).height(22.dp).background(C.Hairline))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp), contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp)) {
             item(key = ALL) { Chip("Todos", category == ALL, { onCategory(ALL) }) }
-            items(categories, key = { it }) { c -> Chip(c, category == c, { onCategory(c) }) }
+            items(categories, key = { it }) { c -> Chip(cleanCategory(c), category == c, { onCategory(c) }) }
+        }
+    }
+}
+
+/** Faixa que mostra o nome completo do item em foco e o que o OK vai fazer. */
+@Composable
+private fun FocusInfoBar(info: Triple<String, String, String>?, favorite: Boolean) {
+    Row(
+        Modifier.fillMaxWidth().height(46.dp).glass(RoundedCornerShape(14.dp), fill = Color(0xB3FFFFFF)).padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        if (info == null) {
+            Text("Use as setas para escolher. O nome completo aparece aqui.", style = T.Body)
+        } else {
+            Text(info.first, style = T.H2.copy(fontSize = 17.sp), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+            if (info.second.isNotEmpty()) Text(info.second, style = T.Body, maxLines = 1)
+            if (favorite) Icon(Ic.StarFilled, null, tint = Color(0xFFFFB020), modifier = Modifier.size(16.dp))
+            Spacer(Modifier.weight(1f))
+            KeyHint("OK", info.third.removePrefix("OK ").trim())
+            KeyHint("Segurar OK", if (favorite) "tirar dos favoritos" else "favoritar")
         }
     }
 }
@@ -280,10 +322,13 @@ private fun FilterBar(
 fun PosterCard(
     title: String, image: String, caption: String, badge: String?, favorite: Boolean,
     onClick: () -> Unit, onLong: () -> Unit, progress: Float = 0f, focusRequester: FocusRequester? = null,
+    onFocus: (() -> Unit)? = null,
 ) {
+    var focused by remember { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
         Focusable(
             onClick = onClick, onLongClick = onLong, focusRequester = focusRequester,
+            onFocusChange = { focused = it; if (it) onFocus?.invoke() },
             modifier = Modifier.fillMaxWidth().aspectRatio(2f / 3f),
             shape = RoundedCornerShape(14.dp), focusedScale = 1.07f,
         ) { _ ->
@@ -295,8 +340,8 @@ fun PosterCard(
             if (favorite) Icon(Ic.StarFilled, null, tint = Color(0xFFFFB020), modifier = Modifier.align(Alignment.TopEnd).padding(6.dp).size(14.dp))
             if (progress > 0f) Box(Modifier.align(Alignment.BottomStart).fillMaxWidth(progress).height(3.dp).background(Color.White))
         }
-        Text(title, style = T.Title.copy(fontSize = 12.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(caption, style = T.Small.copy(fontSize = 10.5.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        FitText(title, focused, T.Title.copy(fontSize = 14.sp, color = if (focused) C.Accent else C.Ink), maxLines = 2)
+        Text(caption, style = T.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

@@ -124,12 +124,13 @@ private fun MainShell(vm: AppViewModel) {
         hadPlayer = player != null
     }
 
-    Box(Modifier.fillMaxSize().meshBackground()) {
+    // Margem de segurança: muitas TVs e projetores cortam as bordas da imagem (overscan).
+    Box(Modifier.fillMaxSize().meshBackground().padding(horizontal = 28.dp, vertical = 14.dp)) {
         val showRail = screen !is Screen.SeriesDetail
         Box(
             Modifier
                 .fillMaxSize()
-                .padding(start = if (showRail) 92.dp else 0.dp)
+                .padding(start = if (showRail) 80.dp else 0.dp)
                 .focusRequester(contentFocus)
                 .focusRestorer()
                 .focusGroup(),
@@ -145,7 +146,7 @@ private fun MainShell(vm: AppViewModel) {
                 is Screen.SeriesDetail -> SeriesDetailScreen(vm, screen.key)
             }
         }
-        if (showRail) NavRail(vm, screen, Modifier.align(Alignment.CenterStart).padding(start = 16.dp, top = 16.dp, bottom = 16.dp))
+        if (showRail) NavRail(vm, screen, Modifier.align(Alignment.CenterStart).padding(vertical = 8.dp))
 
         if (player != null) PlayerScreen(vm, player)
     }

@@ -2,6 +2,8 @@ package com.saquatv.app.ui.components
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -130,6 +132,36 @@ fun Focusable(
             .onLongPressOk(onLongClick)
             .clickable(interactionSource = interaction, indication = null, onClick = onClick),
     ) { content(focused) }
+}
+
+/**
+ * Texto que, quando o item está em foco e o nome não cabe, rola devagar para mostrar tudo.
+ * Fora de foco mostra até [maxLines] linhas com reticências.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun FitText(text: String, focused: Boolean, style: TextStyle, modifier: Modifier = Modifier, maxLines: Int = 1) {
+    if (focused) {
+        Text(
+            text, style = style, maxLines = 1, softWrap = false,
+            modifier = modifier.basicMarquee(iterations = Int.MAX_VALUE, initialDelayMillis = 700, velocity = 45.dp),
+        )
+    } else {
+        Text(text, style = style, maxLines = maxLines, overflow = TextOverflow.Ellipsis, modifier = modifier)
+    }
+}
+
+private val CATEGORY_PREFIX = Regex("""^\s*(canais|canal|filmes|filme|s[ée]ries|serie|vod|movies|series|tv)\s*[|:•\-–]+\s*""", RegexOption.IGNORE_CASE)
+
+/** "CANAIS | GLOBO REGIONAIS" → "Globo Regionais": tira o prefixo repetido e as letras todas maiúsculas. */
+fun cleanCategory(name: String): String {
+    var n = CATEGORY_PREFIX.replace(name, "").trim().ifEmpty { name.trim() }
+    if (n.length > 3 && n == n.uppercase() && n.any { it.isLetter() }) {
+        n = n.lowercase().split(' ').joinToString(" ") { w ->
+            if (w.length <= 2 && w !in setOf("tv", "hd", "sd")) w else w.replaceFirstChar { it.uppercase() }
+        }.replace(Regex("""\b(Tv|Hd|Sd|Fhd|Uhd|4k|Ppv|Bbb|Ufc|Nfl|Nba)\b""")) { it.value.uppercase() }
+    }
+    return n
 }
 
 /** Ícone colorido com brilho (o "ícone com imagem" do design). */
@@ -338,23 +370,23 @@ fun SearchField(
 fun Toggle(on: Boolean) {
     val x by animateFloatAsState(if (on) 1f else 0f, tween(160), label = "toggle")
     Box(
-        Modifier.size(32.dp, 18.dp).clip(CircleShape).background(if (on) C.Success else Color(0xFFC3C8D4))
+        Modifier.size(40.dp, 22.dp).clip(CircleShape).background(if (on) C.Success else Color(0xFFC3C8D4))
     ) {
         Box(
-            Modifier.padding(2.dp).offset(x = 14.dp * x).size(14.dp).shadow(2.dp, CircleShape).clip(CircleShape).background(Color.White)
+            Modifier.padding(2.dp).offset(x = 18.dp * x).size(18.dp).shadow(2.dp, CircleShape).clip(CircleShape).background(Color.White)
         )
     }
 }
 
 @Composable
 fun CheckMark(on: Boolean) {
-    val shape = RoundedCornerShape(5.dp)
+    val shape = RoundedCornerShape(6.dp)
     Box(
-        Modifier.size(16.dp).clip(shape)
+        Modifier.size(22.dp).clip(shape)
             .background(if (on) C.Accent else Color.White)
-            .border(1.5.dp, if (on) C.Accent else Color(0xFFB8BDCB), shape),
+            .border(2.dp, if (on) C.Accent else Color(0xFFB8BDCB), shape),
         contentAlignment = Alignment.Center,
-    ) { if (on) Icon(Ic.Check, null, tint = Color.White, modifier = Modifier.size(11.dp)) }
+    ) { if (on) Icon(Ic.Check, null, tint = Color.White, modifier = Modifier.size(14.dp)) }
 }
 
 /** Barra fina de progresso (quanto já foi assistido). */

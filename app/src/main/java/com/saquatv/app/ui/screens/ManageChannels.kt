@@ -10,14 +10,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,6 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -42,12 +42,15 @@ import com.saquatv.app.data.LibraryBuilder
 import com.saquatv.app.ui.components.AppIcon
 import com.saquatv.app.ui.components.ChannelLogo
 import com.saquatv.app.ui.components.CheckMark
+import com.saquatv.app.ui.components.FitText
 import com.saquatv.app.ui.components.Focusable
 import com.saquatv.app.ui.components.GlassPanel
+import com.saquatv.app.ui.components.KeyHint
 import com.saquatv.app.ui.components.PinDialog
 import com.saquatv.app.ui.components.SaquaButton
 import com.saquatv.app.ui.components.SearchField
 import com.saquatv.app.ui.components.Toggle
+import com.saquatv.app.ui.components.cleanCategory
 import com.saquatv.app.ui.components.trapFocus
 import com.saquatv.app.ui.theme.C
 import com.saquatv.app.ui.theme.Grad
@@ -57,7 +60,13 @@ import com.saquatv.app.ui.theme.glass
 import java.text.NumberFormat
 import java.util.Locale
 
-/** Janela "Escolha o que aparece em Ao Vivo": esconder categorias inteiras ou canais avulsos. */
+private val ORANGE = Color(0xFFD9730D)
+
+/**
+ * Janela "Escolha o que aparece em Ao Vivo".
+ * Esquerda: categorias (OK liga/desliga a categoria inteira). Direita: canais da categoria em foco,
+ * um por linha com o nome inteiro (OK marca/desmarca). Nada muda até apertar "Salvar escolhas".
+ */
 @Composable
 fun ManageChannelsDialog(vm: AppViewModel, onClose: () -> Unit) {
     val all = vm.library.liveCategories
@@ -91,65 +100,83 @@ fun ManageChannelsDialog(vm: AppViewModel, onClose: () -> Unit) {
     val visible = remember(hiddenCats, hiddenCh, all) {
         all.sumOf { c -> if (c.name in hiddenCats) 0 else c.items.count { it.id !in hiddenCh } }
     }
+    val changed = hiddenCats != vm.hiddenCategories || hiddenCh != vm.hiddenChannels
 
-    Box(Modifier.fillMaxSize().background(Color(0x40141826)).trapFocus(), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxSize().background(Color(0x59141826)).trapFocus(), contentAlignment = Alignment.Center) {
         Column(
-            Modifier.width(760.dp).height(486.dp)
-                .glass(RoundedCornerShape(30.dp), fill = Color(0xE0FFFFFF), elevation = 40.dp)
-                .padding(22.dp),
+            Modifier.fillMaxSize().padding(horizontal = 36.dp, vertical = 22.dp)
+                .glass(RoundedCornerShape(30.dp), fill = Color(0xF2FFFFFF), elevation = 40.dp)
+                .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                AppIcon(Ic.Eye, Grad.Live, size = 38.dp)
-                Column(Modifier.weight(1f)) {
-                    Text("Escolha o que aparece em Ao Vivo", style = T.H1.copy(fontSize = 21.sp))
-                    Text("Desligue categorias inteiras ou só os canais que não quer ver. Itens ocultos somem da lista e da busca.", style = T.Small, maxLines = 2)
+            // ---------------------------------------------------------------- cabeçalho
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                AppIcon(Ic.Eye, Grad.Live, size = 42.dp)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text("Escolha o que aparece em Ao Vivo", style = T.H1.copy(fontSize = 23.sp))
+                    Text("Desligue uma categoria inteira ou desmarque só alguns canais.", style = T.Body)
                 }
                 Column(
-                    Modifier.glass(RoundedCornerShape(14.dp), fill = Color(0xBFFFFFFF)).padding(horizontal = 12.dp, vertical = 6.dp),
+                    Modifier.glass(RoundedCornerShape(16.dp), fill = Color(0xFFF4F2FF)).padding(horizontal = 16.dp, vertical = 8.dp),
                     horizontalAlignment = Alignment.End,
                 ) {
-                    Text(nf.format(visible), style = T.H1.copy(fontSize = 19.sp, color = C.Accent))
-                    Text("de ${nf.format(total)} canais visíveis", style = T.Small.copy(fontSize = 10.sp))
+                    Text("${nf.format(visible)} de ${nf.format(total)}", style = T.H1.copy(fontSize = 21.sp, color = C.Accent))
+                    Text("canais vão aparecer", style = T.Small)
                 }
             }
 
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                SearchField(query, { query = it; selected = 0 }, "Filtrar categorias e canais…", Modifier.weight(1f))
-                SaquaButton("Mostrar tudo", { hiddenCats = emptySet(); hiddenCh = emptySet() }, icon = Ic.Eye)
-                SaquaButton("Ocultar tudo", { hiddenCats = all.map { it.name }.toSet() }, icon = Ic.EyeOff)
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                SearchField(query, { query = it; selected = 0 }, "Procurar categoria ou canal… (OK para digitar)", Modifier.weight(1f))
+                SaquaButton("Mostrar todos", { hiddenCats = emptySet(); hiddenCh = emptySet() }, icon = Ic.Eye)
+                SaquaButton("Esconder todos", { hiddenCats = all.map { it.name }.toSet() }, icon = Ic.EyeOff)
             }
 
-            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                GlassPanel(Modifier.width(270.dp).fillMaxHeight(), shape = RoundedCornerShape(20.dp), fill = Color(0x80FFFFFF)) {
-                    Column(Modifier.padding(8.dp)) {
-                        Text("CATEGORIAS", style = T.Label, modifier = Modifier.padding(start = 8.dp, top = 2.dp, bottom = 6.dp))
-                        LazyColumn(verticalArrangement = Arrangement.spacedBy(2.dp), contentPadding = PaddingValues(4.dp)) {
+            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                // ------------------------------------------------------------ categorias
+                GlassPanel(Modifier.width(340.dp).fillMaxHeight(), shape = RoundedCornerShape(22.dp), fill = Color(0xFFF6F7FB)) {
+                    Column(Modifier.padding(10.dp)) {
+                        Text("1. CATEGORIAS", style = T.Label, modifier = Modifier.padding(start = 8.dp, top = 2.dp))
+                        Text("OK liga ou desliga a categoria", style = T.Small, modifier = Modifier.padding(start = 8.dp, bottom = 8.dp))
+                        LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp), contentPadding = PaddingValues(4.dp)) {
                             items(cats.size, key = { all[cats[it]].name }) { pos ->
                                 val cat = all[cats[pos]]
                                 val on = cat.name !in hiddenCats
                                 val shown = if (on) cat.items.count { it.id !in hiddenCh } else 0
+                                val isSel = pos == selected
                                 Focusable(
                                     onClick = {
                                         hiddenCats = if (on) hiddenCats + cat.name else hiddenCats - cat.name
                                         selected = pos
                                     },
                                     onFocus = { selected = pos },
-                                    modifier = Modifier.fillMaxWidth().height(42.dp),
-                                    shape = RoundedCornerShape(12.dp),
-                                    background = if (pos == selected) Color.White else Color.Transparent,
+                                    modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp),
+                                    shape = RoundedCornerShape(14.dp),
+                                    background = if (isSel) Color.White else Color.Transparent,
                                     focusedScale = 1.02f,
                                     focusRequester = if (pos == 0) first else null,
-                                ) { _ ->
-                                    Row(Modifier.fillMaxSize().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                                        Column(Modifier.weight(1f)) {
-                                            Text(cat.name, style = T.Title.copy(fontSize = 12.5.sp, color = if (on) C.Ink else C.Muted2), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                            Text(
-                                                if (on) "$shown de ${cat.items.size} visíveis" else "oculta · ${cat.items.size} canais",
-                                                style = T.Small.copy(fontSize = 10.sp),
+                                ) { focused ->
+                                    Row(
+                                        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                    ) {
+                                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                            FitText(
+                                                cleanCategory(cat.name), focused,
+                                                T.Title.copy(fontSize = 15.sp, color = if (on) C.Ink else C.Muted2),
+                                                maxLines = 2,
                                             )
+                                            val (status, color) = when {
+                                                !on -> "Escondida · ${cat.items.size} canais" to C.Muted2
+                                                shown == 0 -> "Ligada, mas nenhum canal marcado" to ORANGE
+                                                shown == cat.items.size -> "Aparece · todos os ${cat.items.size} canais" to C.Success
+                                                else -> "Aparece · $shown de ${cat.items.size} canais" to C.Success
+                                            }
+                                            Text(status, style = T.Small.copy(color = color, fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                         }
-                                        Toggle(on)
+                                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                            Toggle(on)
+                                            Text(if (on) "SIM" else "NÃO", style = T.Label.copy(fontSize = 9.5.sp, color = if (on) C.Success else C.Muted2))
+                                        }
                                     }
                                 }
                             }
@@ -157,39 +184,39 @@ fun ManageChannelsDialog(vm: AppViewModel, onClose: () -> Unit) {
                     }
                 }
 
-                GlassPanel(Modifier.weight(1f).fillMaxHeight(), shape = RoundedCornerShape(20.dp), fill = Color(0x80FFFFFF)) {
-                    Column(Modifier.padding(8.dp)) {
+                // ------------------------------------------------------------ canais
+                GlassPanel(Modifier.weight(1f).fillMaxHeight(), shape = RoundedCornerShape(22.dp), fill = Color(0xFFF6F7FB)) {
+                    Column(Modifier.padding(10.dp)) {
                         val catOn = current != null && current.name !in hiddenCats
-                        Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 4.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                            val shown = if (catOn) channels.count { it.id !in hiddenCh } else 0
-                            Text(
-                                "CANAIS EM ${current?.name?.uppercase() ?: "—"} · $shown DE ${channels.size}",
-                                style = T.Label, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
-                            )
+                        Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 4.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text("2. CANAIS DE", style = T.Label)
+                                Text(
+                                    current?.let { cleanCategory(it.name) } ?: "—",
+                                    style = T.H2.copy(fontSize = 18.sp), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                )
+                                Text(
+                                    if (current == null) "" else if (!catOn) "Categoria escondida: ligue-a para escolher canais" else "OK marca ou desmarca o canal",
+                                    style = T.Small.copy(color = if (catOn) C.Muted else ORANGE, fontWeight = FontWeight.SemiBold),
+                                )
+                            }
                             if (current != null) {
                                 val allOn = catOn && channels.none { it.id in hiddenCh }
-                                Focusable(
-                                    onClick = {
+                                SaquaButton(
+                                    if (allOn) "Desmarcar todos" else "Marcar todos",
+                                    {
                                         val ids = channels.map { it.id }.toSet()
                                         if (allOn) hiddenCh = hiddenCh + ids
                                         else { hiddenCh = hiddenCh - ids; hiddenCats = hiddenCats - current.name }
                                     },
-                                    shape = RoundedCornerShape(9.dp), focusedScale = 1.04f,
-                                ) { _ ->
-                                    Text(
-                                        if (allOn) "Desmarcar todos" else "Selecionar todos",
-                                        style = T.Small.copy(color = C.Accent, fontWeight = FontWeight.Bold),
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                                    )
-                                }
+                                    icon = if (allOn) Ic.EyeOff else Ic.Check,
+                                )
                             }
                         }
-                        LazyVerticalGrid(
-                            columns = GridCells.Fixed(2),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        LazyColumn(
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
                             contentPadding = PaddingValues(4.dp),
-                            modifier = Modifier.alpha(if (catOn) 1f else 0.55f),
+                            modifier = Modifier.alpha(if (catOn) 1f else 0.5f),
                         ) {
                             items(channels, key = { it.id }) { ch ->
                                 val on = ch.id !in hiddenCh
@@ -198,18 +225,23 @@ fun ManageChannelsDialog(vm: AppViewModel, onClose: () -> Unit) {
                                         hiddenCh = if (on) hiddenCh + ch.id else hiddenCh - ch.id
                                         if (!on && current != null) hiddenCats = hiddenCats - current.name
                                     },
-                                    modifier = Modifier.fillMaxWidth().height(42.dp),
-                                    shape = RoundedCornerShape(12.dp),
-                                    background = Color(0x99FFFFFF), focusedBackground = Color.White,
-                                    focusedScale = 1.03f,
-                                ) { _ ->
+                                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                                    shape = RoundedCornerShape(14.dp),
+                                    background = Color.White, focusedBackground = Color.White,
+                                    focusedScale = 1.015f,
+                                ) { focused ->
                                     Row(
-                                        Modifier.fillMaxSize().padding(horizontal = 9.dp).alpha(if (on) 1f else 0.6f),
-                                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp),
+                                        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
+                                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
                                     ) {
                                         CheckMark(on && catOn)
-                                        ChannelLogo(ch.entry.logo, ch.name, 30.dp, 24.dp)
-                                        Text(ch.name, style = T.Title.copy(fontSize = 12.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        ChannelLogo(ch.entry.logo, ch.name, 44.dp, 34.dp)
+                                        FitText(
+                                            ch.name, focused,
+                                            T.Title.copy(fontSize = 15.sp, color = if (on) C.Ink else C.Muted2),
+                                            modifier = Modifier.weight(1f), maxLines = 2,
+                                        )
+                                        StatusPill(on && catOn)
                                     }
                                 }
                             }
@@ -218,19 +250,24 @@ fun ManageChannelsDialog(vm: AppViewModel, onClose: () -> Unit) {
                 }
             }
 
+            // ---------------------------------------------------------------- rodapé
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Focusable(
                     onClick = { if (vm.pinEnabled) vm.setPinProtection(false) else creatingPin = true },
-                    shape = RoundedCornerShape(12.dp), focusedScale = 1.03f, background = Color(0x99FFFFFF),
-                    modifier = Modifier.weight(1f).height(40.dp),
+                    shape = RoundedCornerShape(13.dp), focusedScale = 1.03f, background = Color(0xFFF6F7FB),
+                    modifier = Modifier.heightIn(min = 40.dp),
                 ) { _ ->
-                    Row(Modifier.fillMaxSize().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Toggle(vm.pinEnabled)
-                        Text("Proteger com PIN esta janela (para reexibir categorias ocultas, ex.: adultos)", style = T.Small.copy(color = C.Ink2), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(if (vm.pinEnabled) "PIN ligado" else "Pedir PIN para abrir esta janela", style = T.Body.copy(color = C.Ink, fontWeight = FontWeight.SemiBold))
                     }
                 }
+                Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    KeyHint("◀ ▶", "categorias / canais")
+                    KeyHint("Voltar", "sair sem salvar")
+                }
                 SaquaButton("Cancelar", onClose)
-                SaquaButton("Salvar escolhas", { vm.saveHidden(hiddenCats, hiddenCh); onClose() }, primary = true)
+                SaquaButton(if (changed) "Salvar escolhas" else "Salvar", { vm.saveHidden(hiddenCats, hiddenCh); onClose() }, primary = true, icon = Ic.Check)
             }
         }
 
@@ -245,3 +282,13 @@ fun ManageChannelsDialog(vm: AppViewModel, onClose: () -> Unit) {
     }
 }
 
+@Composable
+private fun StatusPill(on: Boolean) {
+    Row(
+        Modifier.clip(RoundedCornerShape(9.dp)).background(if (on) Color(0x1F22B573) else Color(0x14141826)).padding(horizontal = 9.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp),
+    ) {
+        Box(Modifier.size(7.dp).clip(CircleShape).background(if (on) C.Success else C.Muted2))
+        Text(if (on) "Aparece" else "Escondido", style = T.Small.copy(color = if (on) Color(0xFF167A4D) else C.Muted, fontWeight = FontWeight.Bold))
+    }
+}

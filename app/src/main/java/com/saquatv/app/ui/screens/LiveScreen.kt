@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -45,6 +46,8 @@ import com.saquatv.app.data.Channel
 import com.saquatv.app.data.LibraryBuilder
 import com.saquatv.app.player.PreviewVideo
 import com.saquatv.app.ui.components.ChannelLogo
+import com.saquatv.app.ui.components.FitText
+import com.saquatv.app.ui.components.cleanCategory
 import com.saquatv.app.ui.components.Chip
 import com.saquatv.app.ui.components.Focusable
 import com.saquatv.app.ui.components.GlassPanel
@@ -119,13 +122,13 @@ fun LiveScreen(vm: AppViewModel) {
         }
     }
 
-    val title = when (selected) { ALL -> "Todos os canais"; FAVS -> "Favoritos"; else -> selected }
+    val title = when (selected) { ALL -> "Todos os canais"; FAVS -> "Favoritos"; else -> cleanCategory(selected) }
     val playerOpen = vm.player != null
 
     Box(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxSize().padding(top = 16.dp, end = 16.dp, bottom = 16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             // ------------------------------------------------ categorias
-            GlassPanel(Modifier.width(176.dp).fillMaxHeight(), shape = RoundedCornerShape(24.dp)) {
+            GlassPanel(Modifier.width(205.dp).fillMaxHeight(), shape = RoundedCornerShape(24.dp)) {
                 Column(Modifier.padding(horizontal = 8.dp, vertical = 14.dp)) {
                     Text("CATEGORIAS", style = T.Label, modifier = Modifier.padding(start = 8.dp, bottom = 8.dp))
                     LazyColumn(verticalArrangement = Arrangement.spacedBy(2.dp), contentPadding = PaddingValues(vertical = 4.dp, horizontal = 2.dp)) {
@@ -136,14 +139,14 @@ fun LiveScreen(vm: AppViewModel) {
                             CategoryRow("Favoritos", vm.visibleChannels.count { it.id in favs }, selected == FAVS) { selected = FAVS }
                         }
                         itemsIndexed(cats, key = { _, c -> "c:" + c.name }) { _, c ->
-                            CategoryRow(c.name, c.items.size, selected == c.name) { selected = c.name }
+                            CategoryRow(cleanCategory(c.name), c.items.size, selected == c.name) { selected = c.name }
                         }
                     }
                 }
             }
 
             // ------------------------------------------------ canais
-            Column(Modifier.width(330.dp).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.width(345.dp).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(title, style = T.H1, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -209,8 +212,8 @@ fun LiveScreen(vm: AppViewModel) {
                         Text("A prévia aparece aqui. Aperte OK para assistir em tela cheia.", style = T.Body)
                     } else {
                         val (now, next) = guide.nowAndNext(info)
-                        Text("${info.number} · ${info.name}", style = T.Small.copy(color = C.Accent, fontWeight = FontWeight.Bold), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(now?.title ?: info.entry.group, style = T.H2, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text("${info.number} · ${info.name}", style = T.Title.copy(color = C.Accent), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(now?.title ?: cleanCategory(info.entry.group), style = T.H2, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         if (now != null) Text("${hhmm(now.start)} – ${hhmm(now.stop)}", style = T.Small)
                         else Text("Sem guia de programação para este canal", style = T.Small)
                         if (next.isNotEmpty()) {
@@ -226,10 +229,10 @@ fun LiveScreen(vm: AppViewModel) {
                     }
                 }
                 Spacer(Modifier.weight(1f))
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    KeyHint("OK", "assistir")
-                    KeyHint("▲▼", "navegar")
-                    KeyHint("Segurar OK", "favoritar")
+                Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    KeyHint("OK", "assistir em tela cheia")
+                    KeyHint("Segurar OK", "favoritar o canal")
+                    KeyHint("◀", "voltar às categorias")
                 }
             }
         }
@@ -257,16 +260,17 @@ private fun CategoryRow(name: String, count: Int, selected: Boolean, focusReques
     Focusable(
         onClick = onSelect,
         onFocusChange = { focused = it },
-        modifier = Modifier.fillMaxWidth().height(36.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp),
         shape = RoundedCornerShape(12.dp),
         background = if (selected) C.Ink else Color.Transparent,
+        focusedBackground = if (selected) C.Ink else Color.White,
         focusedScale = 1.03f,
         focusRequester = focusRequester,
-    ) { _ ->
-        Row(Modifier.fillMaxSize().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                name, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis,
-                style = T.Title.copy(fontSize = 12.5.sp, color = if (selected) Color.White else C.Ink2, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium),
+    ) { isFocused ->
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
+            FitText(
+                name, isFocused, modifier = Modifier.weight(1f), maxLines = 2,
+                style = T.Title.copy(fontSize = 14.5.sp, color = if (selected) Color.White else C.Ink, fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold),
             )
             Text(
                 count.toString(),
@@ -282,17 +286,17 @@ private fun ChannelRow(ch: Channel, now: String?, favorite: Boolean, onFocus: ()
     val quality = remember(ch.name) { qualityOf(ch.name) }
     Focusable(
         onClick = onClick, onLongClick = onLong, onFocus = onFocus,
-        modifier = Modifier.fillMaxWidth().height(48.dp),
+        modifier = Modifier.fillMaxWidth().height(58.dp),
         shape = RoundedCornerShape(14.dp),
-        background = C.Glass, focusedBackground = Color(0xF2FFFFFF),
+        background = Color(0x99FFFFFF), focusedBackground = Color.White,
         focusedScale = 1.03f,
-    ) { _ ->
+    ) { isFocused ->
         Row(Modifier.fillMaxSize().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(ch.number.toString(), style = T.Small.copy(fontWeight = FontWeight.SemiBold), modifier = Modifier.width(30.dp), maxLines = 1)
-            ChannelLogo(ch.entry.logo, ch.name)
+            Text(ch.number.toString(), style = T.Small.copy(fontWeight = FontWeight.Bold), modifier = Modifier.width(34.dp), maxLines = 1)
+            ChannelLogo(ch.entry.logo, ch.name, 44.dp, 34.dp)
             Column(Modifier.weight(1f)) {
-                Text(ch.name, style = T.Title.copy(fontSize = 13.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(now ?: ch.entry.group, style = T.Small.copy(fontSize = 10.5.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                FitText(ch.name, isFocused, T.Title.copy(fontSize = 15.sp))
+                FitText(now ?: cleanCategory(ch.entry.group), isFocused, T.Small)
             }
             if (favorite) Icon(Ic.StarFilled, null, tint = Color(0xFFFFB020), modifier = Modifier.size(13.dp))
             if (quality != null) Text(

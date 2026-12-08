@@ -70,6 +70,7 @@ import com.saquatv.app.PlayRequest
 import com.saquatv.app.Playable
 import com.saquatv.app.ui.components.AppIcon
 import com.saquatv.app.ui.components.ChannelLogo
+import com.saquatv.app.ui.components.FitText
 import com.saquatv.app.ui.components.Focusable
 import com.saquatv.app.ui.components.KeyHint
 import com.saquatv.app.ui.components.LiveBadge
@@ -333,15 +334,15 @@ fun PlayerScreen(vm: AppViewModel, request: PlayRequest) {
         AnimatedVisibility(overlay && !listOpen, enter = fadeIn(), exit = fadeOut(), modifier = Modifier.fillMaxSize()) {
             Box(Modifier.fillMaxSize()) {
                 Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(260.dp).background(Brush.verticalGradient(listOf(Color.Transparent, Color(0x99000000)))))
-                Row(Modifier.align(Alignment.TopEnd).padding(24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.align(Alignment.TopEnd).padding(horizontal = 40.dp, vertical = 26.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (live) LiveBadge()
                     ClockText()
                 }
                 if (live) {
-                    ZapList(items, index, Modifier.align(Alignment.TopStart).padding(24.dp))
-                    LiveInfo(vm, current, videoInfo, Modifier.align(Alignment.BottomCenter).padding(24.dp))
+                    ZapList(items, index, Modifier.align(Alignment.TopStart).padding(horizontal = 40.dp, vertical = 26.dp))
+                    LiveInfo(vm, current, videoInfo, Modifier.align(Alignment.BottomCenter).padding(horizontal = 40.dp, vertical = 26.dp))
                 } else {
-                    VodInfo(current, position, duration, playing, index < items.lastIndex, Modifier.align(Alignment.BottomCenter).padding(24.dp))
+                    VodInfo(current, position, duration, playing, index < items.lastIndex, Modifier.align(Alignment.BottomCenter).padding(horizontal = 40.dp, vertical = 26.dp))
                 }
             }
         }
@@ -476,7 +477,7 @@ private fun ChannelListPanel(items: List<Playable>, index: Int, onPick: (Int) ->
     LaunchedEffect(Unit) { delay(30); runCatching { currentFocus.requestFocus() } }
     Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(listOf(Color(0x99000000), Color.Transparent)))) {
         Column(
-            Modifier.padding(20.dp).width(340.dp).fillMaxHeight()
+            Modifier.padding(horizontal = 36.dp, vertical = 22.dp).width(400.dp).fillMaxHeight()
                 .glass(RoundedCornerShape(26.dp), fill = Color(0xD9FFFFFF)).padding(10.dp).trapFocus(),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
@@ -486,14 +487,15 @@ private fun ChannelListPanel(items: List<Playable>, index: Int, onPick: (Int) ->
                     val p = items[i]
                     Focusable(
                         onClick = { onPick(i) },
-                        modifier = Modifier.fillMaxWidth().height(44.dp), shape = RoundedCornerShape(13.dp),
+                        modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(13.dp),
                         background = if (i == index) Color(0x1F5B4BFF) else Color.Transparent, focusedBackground = Color.White,
                         focusRequester = if (i == index) currentFocus else null, focusedScale = 1.02f,
-                    ) { _ ->
+                    ) { focused ->
                         Row(Modifier.fillMaxSize().padding(horizontal = 9.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Text((p.channel?.number ?: (i + 1)).toString(), style = T.Small.copy(fontWeight = FontWeight.SemiBold), modifier = Modifier.width(30.dp))
-                            ChannelLogo(p.image, p.title, 32.dp, 26.dp)
-                            Text(p.title, style = T.Title.copy(fontSize = 12.5.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text((p.channel?.number ?: (i + 1)).toString(), style = T.Small.copy(fontWeight = FontWeight.Bold), modifier = Modifier.width(34.dp))
+                            ChannelLogo(p.image, p.title, 40.dp, 32.dp)
+                            FitText(p.title, focused, T.Title.copy(fontSize = 15.sp), modifier = Modifier.weight(1f))
+                            if (i == index) Text("AGORA", style = T.Label.copy(color = Col.Accent, fontSize = 9.5.sp))
                         }
                     }
                 }
