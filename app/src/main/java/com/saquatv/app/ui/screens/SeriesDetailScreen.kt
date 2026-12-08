@@ -180,7 +180,8 @@ fun SeriesDetailScreen(vm: AppViewModel, key: String) {
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
                 contentPadding = PaddingValues(end = 32.dp, top = 6.dp, bottom = 10.dp, start = 4.dp),
             ) {
-                items(season.episodes, key = { it.id }) { ep ->
+                items(season.episodes.size, key = { "$it:" + season.episodes[it].id }) { idx ->
+                    val ep = season.episodes[idx]
                     EpisodeCard(series, ep, vm.resumeProgress(ep.entry.url), isNext = ep == continueEp) { open(ep) }
                 }
             }

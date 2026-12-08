@@ -172,7 +172,7 @@ fun HomeScreen(vm: AppViewModel) {
             EmptyState("O que você assistir vai aparecer aqui para retomar de onde parou.")
         } else {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(14.dp), contentPadding = PaddingValues(vertical = 6.dp, horizontal = 4.dp)) {
-                items(vm.history, key = { it.id }) { h -> HistoryCard(h, onClick = { vm.resumeHistory(h) }) }
+                items(vm.history.size, key = { "$it:" + vm.history[it].id }) { i -> val h = vm.history[i]; HistoryCard(h, onClick = { vm.resumeHistory(h) }) }
             }
         }
     }

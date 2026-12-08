@@ -69,7 +69,7 @@ private fun SectionTitle(text: String, count: Int) {
 @Composable
 private fun ChannelsRow(vm: AppViewModel, channels: List<Channel>, first: FocusRequester? = null) {
     LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(6.dp)) {
-        items(channels.size, key = { channels[it].id }) { i ->
+        items(channels.size, key = { "$it:" + channels[it].id }) { i ->
             val ch = channels[i]
             Focusable(
                 onClick = { vm.play(PlayRequest(channels.map { vm.channelPlayable(it) }, i, live = true)) },
@@ -89,7 +89,7 @@ private fun ChannelsRow(vm: AppViewModel, channels: List<Channel>, first: FocusR
 @Composable
 private fun MoviesRow(vm: AppViewModel, movies: List<Movie>, first: FocusRequester? = null) {
     LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(6.dp)) {
-        items(movies.size, key = { movies[it].id }) { i ->
+        items(movies.size, key = { "$it:" + movies[it].id }) { i ->
             val m = movies[i]
             Box(Modifier.width(104.dp)) {
                 PosterCard(
@@ -107,7 +107,7 @@ private fun MoviesRow(vm: AppViewModel, movies: List<Movie>, first: FocusRequest
 @Composable
 private fun SeriesRow(vm: AppViewModel, series: List<Series>, first: FocusRequester? = null) {
     LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(6.dp)) {
-        items(series.size, key = { series[it].id }) { i ->
+        items(series.size, key = { "$it:" + series[it].id }) { i ->
             val s = series[i]
             Box(Modifier.width(104.dp)) {
                 PosterCard(

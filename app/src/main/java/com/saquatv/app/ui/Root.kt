@@ -130,7 +130,8 @@ private fun MainShell(vm: AppViewModel) {
     }
 
     // Margem de segurança: muitas TVs e projetores cortam as bordas da imagem (overscan).
-    Box(Modifier.fillMaxSize().meshBackground().padding(horizontal = 28.dp, vertical = 14.dp)) {
+    Box(Modifier.fillMaxSize().meshBackground()) {
+    Box(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 14.dp)) {
         val showRail = screen !is Screen.SeriesDetail
         Box(
             Modifier
@@ -151,7 +152,8 @@ private fun MainShell(vm: AppViewModel) {
             }
         }
         if (showRail) NavRail(vm, screen, Modifier.align(Alignment.CenterStart).padding(vertical = 8.dp))
-
+    }
+        // O player fica fora da margem de segurança: o vídeo ocupa a tela inteira.
         if (player != null) PlayerScreen(vm, player)
     }
 }

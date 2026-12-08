@@ -483,7 +483,7 @@ private fun ChannelListPanel(items: List<Playable>, index: Int, onPick: (Int) ->
         ) {
             Text("CANAIS", style = T.Label, modifier = Modifier.padding(start = 8.dp, top = 6.dp))
             LazyColumn(state = state, verticalArrangement = Arrangement.spacedBy(4.dp), contentPadding = PaddingValues(4.dp)) {
-                items(items.size, key = { items[it].id }) { i ->
+                items(items.size, key = { "$it:" + items[it].id }) { i ->
                     val p = items[i]
                     Focusable(
                         onClick = { onPick(i) },

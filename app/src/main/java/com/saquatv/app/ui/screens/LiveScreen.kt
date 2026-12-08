@@ -184,7 +184,7 @@ fun LiveScreen(vm: AppViewModel) {
                     contentPadding = PaddingValues(vertical = 6.dp, horizontal = 4.dp),
                     modifier = Modifier.weight(1f),
                 ) {
-                    itemsIndexed(channels, key = { _, c -> c.id }, contentType = { _, _ -> "ch" }) { index, ch ->
+                    itemsIndexed(channels, key = { i, c -> "$i:" + c.id }, contentType = { _, _ -> "ch" }) { index, ch ->
                         ChannelRow(
                             ch = ch,
                             now = guide.nowAndNext(ch).first?.title,

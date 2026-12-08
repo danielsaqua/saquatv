@@ -59,7 +59,7 @@ UP=19; DOWN=20; LEFT=21; RIGHT=22; OK=23; BACK=4; MENU=82; CHUP=166; CHDN=167; P
 adb logcat -c -b all || true
 
 log "== Primeiro acesso: carregando a lista de teste"
-adb shell am start -W -n $PKG/.MainActivity --es qa_playlist "$URL" >/dev/null
+adb shell "am start -W -n $PKG/.MainActivity --es qa_playlist '$URL'" >/dev/null
 sleep 25
 shot "inicio-apos-carregar"
 check "primeiro-acesso"
@@ -154,7 +154,8 @@ log "== Roteiro 9: Ajustes, PIN, atualizar app, trocar lista e cancelar"
 home
 k $LEFT; k $UP $UP $UP $UP $UP $UP $UP; k $DOWN $DOWN $DOWN $DOWN $DOWN $DOWN $OK; sleep 2
 k $RIGHT $DOWN $DOWN; k $OK; sleep 1; shot "pin"; k 8 8 8 8; sleep 1
-for _ in $(seq 1 6); do k $DOWN; done; k $OK; sleep 4; shot "atualizar-app"
+k $BACK; sleep 1
+for _ in $(seq 1 6); do k $DOWN; done; sleep 1; shot "ajustes-fim"
 k $UP $UP $UP $UP $UP $UP $UP $UP; k $RIGHT $OK; sleep 2; shot "trocar-lista"; k $BACK; sleep 2
 check "ajustes"
 

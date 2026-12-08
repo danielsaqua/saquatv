@@ -106,6 +106,9 @@ fun ManageChannelsDialog(vm: AppViewModel, onClose: () -> Unit) {
                     Text("${nf.format(visible)} de ${nf.format(total)}", style = T.H1.copy(fontSize = 20.sp, color = C.Accent))
                     Text("canais vão aparecer", style = T.Small)
                 }
+                if (openCat == null && visible < total) {
+                    SaquaButton("Mostrar todos", { hiddenCats = emptySet(); hiddenCh = emptySet() }, icon = Ic.Eye)
+                }
             }
 
             // ---------------------------------------------------------------- lista (ocupa o espaço que sobra)
@@ -144,19 +147,6 @@ fun ManageChannelsDialog(vm: AppViewModel, onClose: () -> Unit) {
                     KeyHint("Voltar", "categorias")
                 }
                 Box(Modifier.weight(1f))
-                if (openCat == null) {
-                    Focusable(
-                        onClick = { if (vm.pinEnabled) vm.setPinProtection(false) else creatingPin = true },
-                        shape = RoundedCornerShape(13.dp), focusedScale = 1.03f, background = Color(0xFFF3F4F8),
-                        modifier = Modifier.height(40.dp),
-                    ) { _ ->
-                        Row(Modifier.align(Alignment.Center).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Toggle(vm.pinEnabled)
-                            Text("Pedir PIN", style = T.Button)
-                        }
-                    }
-                    SaquaButton("Mostrar todos", { hiddenCats = emptySet(); hiddenCh = emptySet() })
-                }
                 SaquaButton("Cancelar", onClose)
                 SaquaButton(if (changed) "Salvar" else "Fechar", { vm.saveHidden(hiddenCats, hiddenCh); onClose() }, primary = true, icon = Ic.Check)
             }
@@ -240,7 +230,7 @@ private fun ChannelList(
                 if (!catOn) Text("Esta categoria está escondida. Marque um canal para ligá-la.", style = T.Small.copy(color = ORANGE, fontWeight = FontWeight.SemiBold))
             }
         }
-        itemsIndexed(cat.items, key = { _, ch -> ch.id }) { _, ch ->
+        itemsIndexed(cat.items, key = { i, ch -> "$i:" + ch.id }) { _, ch ->
             val on = catOn && ch.id !in hiddenCh
             Focusable(
                 onClick = { onToggle(ch) },

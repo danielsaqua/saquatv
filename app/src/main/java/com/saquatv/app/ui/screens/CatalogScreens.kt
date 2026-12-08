@@ -111,7 +111,7 @@ private fun <T> ShelfRow(
             Text(count.toString(), style = T.Small.copy(fontWeight = FontWeight.SemiBold))
         }
         LazyRow(horizontalArrangement = Arrangement.spacedBy(14.dp), contentPadding = PaddingValues(horizontal = 6.dp, vertical = 8.dp)) {
-            rowItemsIndexed(items, key = { _, it -> key(it) }) { i, item ->
+            rowItemsIndexed(items, key = { i, it -> "$i:" + key(it) }) { i, item ->
                 Box(Modifier.width(122.dp)) { card(item, if (i == 0) firstRequester else null) }
             }
         }
@@ -370,7 +370,7 @@ private fun <T> ResultsGrid(items: List<T>, key: (T) -> String, modifier: Modifi
         contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 30.dp),
         modifier = modifier,
     ) {
-        itemsIndexed(items, key = { _, it -> key(it) }) { _, item -> card(item, null) }
+        itemsIndexed(items, key = { i, it -> "$i:" + key(it) }) { _, item -> card(item, null) }
     }
 }
 
