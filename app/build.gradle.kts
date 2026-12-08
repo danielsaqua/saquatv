@@ -12,19 +12,33 @@ android {
         applicationId = "com.saquatv.app"
         minSdk = 21
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        // Cada build do GitHub ganha um número novo, para a TV aceitar a atualização.
+        val build = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
+        versionCode = build
+        versionName = "1.0.$build"
         vectorDrawables { useSupportLibrary = true }
     }
 
+    // Chave fixa: todo APK sai com a mesma assinatura e instala por cima do anterior.
+    // (Para publicar na Play Store, troque por uma chave guardada nos Secrets do GitHub.)
+    signingConfigs {
+        create("saquatv") {
+            storeFile = file("signing/saquatv.jks")
+            storePassword = "saquatv2026"
+            keyAlias = "saquatv"
+            keyPassword = "saquatv2026"
+        }
+    }
+
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("saquatv")
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Para testar sem configurar assinatura, o release usa a chave de debug.
-            // Troque por sua própria keystore antes de publicar na Play Store.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("saquatv")
         }
     }
 

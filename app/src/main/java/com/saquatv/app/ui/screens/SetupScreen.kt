@@ -124,6 +124,10 @@ fun SetupScreen(vm: AppViewModel) {
             }
             PhonePanel(vm.phoneAddress)
         }
+        Text(
+            "versão ${com.saquatv.app.BuildConfig.VERSION_NAME}", style = T.Small,
+            modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
+        )
     }
 }
 

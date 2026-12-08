@@ -35,16 +35,16 @@ jobs:
         run: ./gradlew --no-daemon assembleRelease
 
       - name: Renomear APK
-        run: cp app/build/outputs/apk/release/app-release.apk saquaTV.apk
+        run: cp app/build/outputs/apk/release/app-release.apk saquaTV-1.0.${{ github.run_number }}.apk
 
       - name: Enviar APK (aba Actions › Artifacts)
         uses: actions/upload-artifact@v4
         with:
-          name: saquaTV-apk
-          path: saquaTV.apk
+          name: saquaTV-1.0.${{ github.run_number }}
+          path: saquaTV-*.apk
 
       - name: Publicar em Releases (somente tags v*)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: saquaTV.apk
+          files: saquaTV-*.apk

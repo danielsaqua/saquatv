@@ -113,6 +113,7 @@ fun HomeScreen(vm: AppViewModel) {
                             withStyle(SpanStyle(color = C.Ink, fontWeight = FontWeight.Bold)) { append(vm.prefs.playlistName.ifEmpty { "Minha lista" }) }
                             append(" · salva no aparelho · ")
                             append(updatedLabel(vm.prefs.lastUpdated))
+                            append(" · v${com.saquatv.app.BuildConfig.VERSION_NAME}")
                         },
                         style = T.Small,
                     )

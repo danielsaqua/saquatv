@@ -10,3 +10,4 @@
 .cxx/
 *.keystore
 *.jks
+!app/signing/saquatv.jks
