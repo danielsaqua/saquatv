@@ -74,6 +74,14 @@ import com.saquatv.app.ui.theme.Grad
 import com.saquatv.app.ui.theme.Ic
 import com.saquatv.app.ui.theme.T
 
+/**
+ * Lembra o último item que teve foco, para devolver o foco a ele quando o player fecha.
+ * (Substitui o focusRestorer do Compose, que fechava o app ao trocar de tela pelo menu.)
+ */
+object FocusMemory {
+    var last: FocusRequester? = null
+}
+
 /** Aperto longo no OK do controle remoto (usado para favoritar). */
 fun Modifier.onLongPressOk(onLong: (() -> Unit)?): Modifier = if (onLong == null) this else composed {
     var fired by remember { mutableStateOf(false) }
@@ -116,9 +124,11 @@ fun Focusable(
 ) {
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
+    val ownRequester = remember { FocusRequester() }
+    val requester = focusRequester ?: ownRequester
     val scale by animateFloatAsState(if (focused) focusedScale else 1f, tween(140), label = "scale")
     LaunchedEffect(focused) {
-        if (focused) onFocus?.invoke()
+        if (focused) { FocusMemory.last = requester; onFocus?.invoke() }
         onFocusChange?.invoke(focused)
     }
     Box(
@@ -128,7 +138,7 @@ fun Focusable(
             .clip(shape)
             .background(if (focused) focusedBackground else background)
             .then(if (focused && ring) Modifier.border(3.dp, C.Accent, shape) else Modifier)
-            .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+            .focusRequester(requester)
             .onLongPressOk(onLongClick)
             .clickable(interactionSource = interaction, indication = null, onClick = onClick),
     ) { content(focused) }

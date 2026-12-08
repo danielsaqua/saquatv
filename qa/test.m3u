@@ -1,0 +1,271 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="ch1" tvg-name="ABERTOS CANAL 1 FHD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | ABERTOS",ABERTOS CANAL 1 FHD
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="ch2" tvg-name="ABERTOS CANAL 2 HD" tvg-logo="" group-title="CANAIS | ABERTOS",ABERTOS CANAL 2 HD
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:-1 tvg-id="ch3" tvg-name="ABERTOS CANAL 3 HD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | ABERTOS",ABERTOS CANAL 3 HD
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="ch4" tvg-name="ABERTOS CANAL 4 FHD" tvg-logo="" group-title="CANAIS | ABERTOS",ABERTOS CANAL 4 FHD
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="ch5" tvg-name="ABERTOS CANAL 5 HD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | ABERTOS",ABERTOS CANAL 5 HD
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:-1 tvg-id="ch6" tvg-name="GLOBO INTER TV CENTRO AMÉRICA CUIABÁ MATO GROSSO FHD (ALTERNATIVO 2)" tvg-logo="" group-title="CANAIS | ABERTOS",GLOBO INTER TV CENTRO AMÉRICA CUIABÁ MATO GROSSO FHD (ALTERNATIVO 2)
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="ch7" tvg-name="ABERTOS CANAL 7 FHD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | ABERTOS",ABERTOS CANAL 7 FHD
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="ch8" tvg-name="ABERTOS CANAL 8 HD" tvg-logo="" group-title="CANAIS | ABERTOS",ABERTOS CANAL 8 HD
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:-1 tvg-id="ch9" tvg-name="ABERTOS CANAL 9 HD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | ABERTOS",ABERTOS CANAL 9 HD
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="ch10" tvg-name="ABERTOS CANAL 10 FHD" tvg-logo="" group-title="CANAIS | ABERTOS",ABERTOS CANAL 10 FHD
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="ch11" tvg-name="ABERTOS CANAL 11 HD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | ABERTOS",ABERTOS CANAL 11 HD
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:-1 tvg-id="ch12" tvg-name="ABERTOS CANAL 12 HD" tvg-logo="" group-title="CANAIS | ABERTOS",ABERTOS CANAL 12 HD
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="ch13" tvg-name="GLOBO REGIONAIS CANAL 1 FHD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | GLOBO REGIONAIS",GLOBO REGIONAIS CANAL 1 FHD
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="ch14" tvg-name="GLOBO REGIONAIS CANAL 2 HD" tvg-logo="" group-title="CANAIS | GLOBO REGIONAIS",GLOBO REGIONAIS CANAL 2 HD
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:-1 tvg-id="ch15" tvg-name="GLOBO REGIONAIS CANAL 3 HD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | GLOBO REGIONAIS",GLOBO REGIONAIS CANAL 3 HD
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="ch16" tvg-name="GLOBO REGIONAIS CANAL 4 FHD" tvg-logo="" group-title="CANAIS | GLOBO REGIONAIS",GLOBO REGIONAIS CANAL 4 FHD
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="ch17" tvg-name="GLOBO REGIONAIS CANAL 5 HD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | GLOBO REGIONAIS",GLOBO REGIONAIS CANAL 5 HD
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:-1 tvg-id="ch18" tvg-name="GLOBO INTER TV CENTRO AMÉRICA CUIABÁ MATO GROSSO FHD (ALTERNATIVO 2)" tvg-logo="" group-title="CANAIS | GLOBO REGIONAIS",GLOBO INTER TV CENTRO AMÉRICA CUIABÁ MATO GROSSO FHD (ALTERNATIVO 2)
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="ch19" tvg-name="GLOBO REGIONAIS CANAL 7 FHD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | GLOBO REGIONAIS",GLOBO REGIONAIS CANAL 7 FHD
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="ch20" tvg-name="GLOBO REGIONAIS CANAL 8 HD" tvg-logo="" group-title="CANAIS | GLOBO REGIONAIS",GLOBO REGIONAIS CANAL 8 HD
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:-1 tvg-id="ch21" tvg-name="GLOBO REGIONAIS CANAL 9 HD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | GLOBO REGIONAIS",GLOBO REGIONAIS CANAL 9 HD
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="ch22" tvg-name="GLOBO REGIONAIS CANAL 10 FHD" tvg-logo="" group-title="CANAIS | GLOBO REGIONAIS",GLOBO REGIONAIS CANAL 10 FHD
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="ch23" tvg-name="GLOBO REGIONAIS CANAL 11 HD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | GLOBO REGIONAIS",GLOBO REGIONAIS CANAL 11 HD
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:-1 tvg-id="ch24" tvg-name="GLOBO REGIONAIS CANAL 12 HD" tvg-logo="" group-title="CANAIS | GLOBO REGIONAIS",GLOBO REGIONAIS CANAL 12 HD
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="ch25" tvg-name="ESPORTES CANAL 1 FHD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | ESPORTES",ESPORTES CANAL 1 FHD
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="ch26" tvg-name="ESPORTES CANAL 2 HD" tvg-logo="" group-title="CANAIS | ESPORTES",ESPORTES CANAL 2 HD
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:-1 tvg-id="ch27" tvg-name="ESPORTES CANAL 3 HD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | ESPORTES",ESPORTES CANAL 3 HD
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="ch28" tvg-name="ESPORTES CANAL 4 FHD" tvg-logo="" group-title="CANAIS | ESPORTES",ESPORTES CANAL 4 FHD
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="ch29" tvg-name="ESPORTES CANAL 5 HD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | ESPORTES",ESPORTES CANAL 5 HD
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:-1 tvg-id="ch30" tvg-name="GLOBO INTER TV CENTRO AMÉRICA CUIABÁ MATO GROSSO FHD (ALTERNATIVO 2)" tvg-logo="" group-title="CANAIS | ESPORTES",GLOBO INTER TV CENTRO AMÉRICA CUIABÁ MATO GROSSO FHD (ALTERNATIVO 2)
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="ch31" tvg-name="ESPORTES CANAL 7 FHD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | ESPORTES",ESPORTES CANAL 7 FHD
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="ch32" tvg-name="ESPORTES CANAL 8 HD" tvg-logo="" group-title="CANAIS | ESPORTES",ESPORTES CANAL 8 HD
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:-1 tvg-id="ch33" tvg-name="ESPORTES CANAL 9 HD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | ESPORTES",ESPORTES CANAL 9 HD
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="ch34" tvg-name="ESPORTES CANAL 10 FHD" tvg-logo="" group-title="CANAIS | ESPORTES",ESPORTES CANAL 10 FHD
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="ch35" tvg-name="ESPORTES CANAL 11 HD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | ESPORTES",ESPORTES CANAL 11 HD
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:-1 tvg-id="ch36" tvg-name="ESPORTES CANAL 12 HD" tvg-logo="" group-title="CANAIS | ESPORTES",ESPORTES CANAL 12 HD
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="ch37" tvg-name="NOTÍCIAS 24H CANAL 1 FHD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | NOTÍCIAS 24H",NOTÍCIAS 24H CANAL 1 FHD
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="ch38" tvg-name="NOTÍCIAS 24H CANAL 2 HD" tvg-logo="" group-title="CANAIS | NOTÍCIAS 24H",NOTÍCIAS 24H CANAL 2 HD
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:-1 tvg-id="ch39" tvg-name="NOTÍCIAS 24H CANAL 3 HD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | NOTÍCIAS 24H",NOTÍCIAS 24H CANAL 3 HD
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="ch40" tvg-name="NOTÍCIAS 24H CANAL 4 FHD" tvg-logo="" group-title="CANAIS | NOTÍCIAS 24H",NOTÍCIAS 24H CANAL 4 FHD
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="ch41" tvg-name="NOTÍCIAS 24H CANAL 5 HD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | NOTÍCIAS 24H",NOTÍCIAS 24H CANAL 5 HD
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:-1 tvg-id="ch42" tvg-name="GLOBO INTER TV CENTRO AMÉRICA CUIABÁ MATO GROSSO FHD (ALTERNATIVO 2)" tvg-logo="" group-title="CANAIS | NOTÍCIAS 24H",GLOBO INTER TV CENTRO AMÉRICA CUIABÁ MATO GROSSO FHD (ALTERNATIVO 2)
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="ch43" tvg-name="NOTÍCIAS 24H CANAL 7 FHD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | NOTÍCIAS 24H",NOTÍCIAS 24H CANAL 7 FHD
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="ch44" tvg-name="NOTÍCIAS 24H CANAL 8 HD" tvg-logo="" group-title="CANAIS | NOTÍCIAS 24H",NOTÍCIAS 24H CANAL 8 HD
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:-1 tvg-id="ch45" tvg-name="NOTÍCIAS 24H CANAL 9 HD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | NOTÍCIAS 24H",NOTÍCIAS 24H CANAL 9 HD
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="ch46" tvg-name="NOTÍCIAS 24H CANAL 10 FHD" tvg-logo="" group-title="CANAIS | NOTÍCIAS 24H",NOTÍCIAS 24H CANAL 10 FHD
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="ch47" tvg-name="NOTÍCIAS 24H CANAL 11 HD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | NOTÍCIAS 24H",NOTÍCIAS 24H CANAL 11 HD
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:-1 tvg-id="ch48" tvg-name="NOTÍCIAS 24H CANAL 12 HD" tvg-logo="" group-title="CANAIS | NOTÍCIAS 24H",NOTÍCIAS 24H CANAL 12 HD
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="ch49" tvg-name="INFANTIL CANAL 1 FHD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | INFANTIL",INFANTIL CANAL 1 FHD
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="ch50" tvg-name="INFANTIL CANAL 2 HD" tvg-logo="" group-title="CANAIS | INFANTIL",INFANTIL CANAL 2 HD
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:-1 tvg-id="ch51" tvg-name="INFANTIL CANAL 3 HD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | INFANTIL",INFANTIL CANAL 3 HD
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="ch52" tvg-name="INFANTIL CANAL 4 FHD" tvg-logo="" group-title="CANAIS | INFANTIL",INFANTIL CANAL 4 FHD
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="ch53" tvg-name="INFANTIL CANAL 5 HD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | INFANTIL",INFANTIL CANAL 5 HD
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:-1 tvg-id="ch54" tvg-name="GLOBO INTER TV CENTRO AMÉRICA CUIABÁ MATO GROSSO FHD (ALTERNATIVO 2)" tvg-logo="" group-title="CANAIS | INFANTIL",GLOBO INTER TV CENTRO AMÉRICA CUIABÁ MATO GROSSO FHD (ALTERNATIVO 2)
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="ch55" tvg-name="INFANTIL CANAL 7 FHD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | INFANTIL",INFANTIL CANAL 7 FHD
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="ch56" tvg-name="INFANTIL CANAL 8 HD" tvg-logo="" group-title="CANAIS | INFANTIL",INFANTIL CANAL 8 HD
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:-1 tvg-id="ch57" tvg-name="INFANTIL CANAL 9 HD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | INFANTIL",INFANTIL CANAL 9 HD
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="ch58" tvg-name="INFANTIL CANAL 10 FHD" tvg-logo="" group-title="CANAIS | INFANTIL",INFANTIL CANAL 10 FHD
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="ch59" tvg-name="INFANTIL CANAL 11 HD" tvg-logo="https://invalid.example.com/logo.png" group-title="CANAIS | INFANTIL",INFANTIL CANAL 11 HD
+https://test-streams.mux.dev/tos_ismc/main.m3u8
+#EXTINF:-1 tvg-id="ch60" tvg-name="INFANTIL CANAL 12 HD" tvg-logo="" group-title="CANAIS | INFANTIL",INFANTIL CANAL 12 HD
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-name="Filme Ação Número 1 (2000)" tvg-logo="" group-title="FILMES | AÇÃO",Filme Ação Número 1 (2000)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4
+#EXTINF:-1 tvg-name="Filme Ação Número 2 (2003)" tvg-logo="" group-title="FILMES | AÇÃO",Filme Ação Número 2 (2003)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="O Senhor dos Testes: Uma Jornada Muito Longa Pelo Título Que Não Cabe na Tela (2023)" tvg-logo="" group-title="FILMES | AÇÃO",O Senhor dos Testes: Uma Jornada Muito Longa Pelo Título Que Não Cabe na Tela (2023)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4
+#EXTINF:-1 tvg-name="Filme Ação Número 4 (2009)" tvg-logo="" group-title="FILMES | AÇÃO",Filme Ação Número 4 (2009)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4
+#EXTINF:-1 tvg-name="Filme Ação Número 5 (2012)" tvg-logo="" group-title="FILMES | AÇÃO",Filme Ação Número 5 (2012)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4
+#EXTINF:-1 tvg-name="Filme Ação Número 6 (2015)" tvg-logo="" group-title="FILMES | AÇÃO",Filme Ação Número 6 (2015)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="Filme Ação Número 7 (2018)" tvg-logo="" group-title="FILMES | AÇÃO",Filme Ação Número 7 (2018)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4
+#EXTINF:-1 tvg-name="Filme Ação Número 8 (2021)" tvg-logo="" group-title="FILMES | AÇÃO",Filme Ação Número 8 (2021)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4
+#EXTINF:-1 tvg-name="Filme Ação Número 9 (2024)" tvg-logo="" group-title="FILMES | AÇÃO",Filme Ação Número 9 (2024)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4
+#EXTINF:-1 tvg-name="Filme Ação Número 10 (2001)" tvg-logo="" group-title="FILMES | AÇÃO",Filme Ação Número 10 (2001)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="Filme Ação Número 11 (2004)" tvg-logo="" group-title="FILMES | AÇÃO",Filme Ação Número 11 (2004)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4
+#EXTINF:-1 tvg-name="Filme Ação Número 12 (2007)" tvg-logo="" group-title="FILMES | AÇÃO",Filme Ação Número 12 (2007)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4
+#EXTINF:-1 tvg-name="Filme Ação Número 13 (2010)" tvg-logo="" group-title="FILMES | AÇÃO",Filme Ação Número 13 (2010)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4
+#EXTINF:-1 tvg-name="Filme Ação Número 14 (2013)" tvg-logo="" group-title="FILMES | AÇÃO",Filme Ação Número 14 (2013)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="Filme Ação Número 15 (2016)" tvg-logo="" group-title="FILMES | AÇÃO",Filme Ação Número 15 (2016)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4
+#EXTINF:-1 tvg-name="Filme Comédia Número 1 (2000)" tvg-logo="" group-title="FILMES | COMÉDIA",Filme Comédia Número 1 (2000)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4
+#EXTINF:-1 tvg-name="Filme Comédia Número 2 (2003)" tvg-logo="" group-title="FILMES | COMÉDIA",Filme Comédia Número 2 (2003)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="O Senhor dos Testes: Uma Jornada Muito Longa Pelo Título Que Não Cabe na Tela (2023)" tvg-logo="" group-title="FILMES | COMÉDIA",O Senhor dos Testes: Uma Jornada Muito Longa Pelo Título Que Não Cabe na Tela (2023)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4
+#EXTINF:-1 tvg-name="Filme Comédia Número 4 (2009)" tvg-logo="" group-title="FILMES | COMÉDIA",Filme Comédia Número 4 (2009)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4
+#EXTINF:-1 tvg-name="Filme Comédia Número 5 (2012)" tvg-logo="" group-title="FILMES | COMÉDIA",Filme Comédia Número 5 (2012)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4
+#EXTINF:-1 tvg-name="Filme Comédia Número 6 (2015)" tvg-logo="" group-title="FILMES | COMÉDIA",Filme Comédia Número 6 (2015)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="Filme Comédia Número 7 (2018)" tvg-logo="" group-title="FILMES | COMÉDIA",Filme Comédia Número 7 (2018)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4
+#EXTINF:-1 tvg-name="Filme Comédia Número 8 (2021)" tvg-logo="" group-title="FILMES | COMÉDIA",Filme Comédia Número 8 (2021)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4
+#EXTINF:-1 tvg-name="Filme Comédia Número 9 (2024)" tvg-logo="" group-title="FILMES | COMÉDIA",Filme Comédia Número 9 (2024)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4
+#EXTINF:-1 tvg-name="Filme Comédia Número 10 (2001)" tvg-logo="" group-title="FILMES | COMÉDIA",Filme Comédia Número 10 (2001)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="Filme Comédia Número 11 (2004)" tvg-logo="" group-title="FILMES | COMÉDIA",Filme Comédia Número 11 (2004)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4
+#EXTINF:-1 tvg-name="Filme Comédia Número 12 (2007)" tvg-logo="" group-title="FILMES | COMÉDIA",Filme Comédia Número 12 (2007)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4
+#EXTINF:-1 tvg-name="Filme Comédia Número 13 (2010)" tvg-logo="" group-title="FILMES | COMÉDIA",Filme Comédia Número 13 (2010)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4
+#EXTINF:-1 tvg-name="Filme Comédia Número 14 (2013)" tvg-logo="" group-title="FILMES | COMÉDIA",Filme Comédia Número 14 (2013)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="Filme Comédia Número 15 (2016)" tvg-logo="" group-title="FILMES | COMÉDIA",Filme Comédia Número 15 (2016)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4
+#EXTINF:-1 tvg-name="Filme Lançamentos 2025 Número 1 (2000)" tvg-logo="" group-title="FILMES | LANÇAMENTOS 2025",Filme Lançamentos 2025 Número 1 (2000)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4
+#EXTINF:-1 tvg-name="Filme Lançamentos 2025 Número 2 (2003)" tvg-logo="" group-title="FILMES | LANÇAMENTOS 2025",Filme Lançamentos 2025 Número 2 (2003)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="O Senhor dos Testes: Uma Jornada Muito Longa Pelo Título Que Não Cabe na Tela (2023)" tvg-logo="" group-title="FILMES | LANÇAMENTOS 2025",O Senhor dos Testes: Uma Jornada Muito Longa Pelo Título Que Não Cabe na Tela (2023)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4
+#EXTINF:-1 tvg-name="Filme Lançamentos 2025 Número 4 (2009)" tvg-logo="" group-title="FILMES | LANÇAMENTOS 2025",Filme Lançamentos 2025 Número 4 (2009)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4
+#EXTINF:-1 tvg-name="Filme Lançamentos 2025 Número 5 (2012)" tvg-logo="" group-title="FILMES | LANÇAMENTOS 2025",Filme Lançamentos 2025 Número 5 (2012)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4
+#EXTINF:-1 tvg-name="Filme Lançamentos 2025 Número 6 (2015)" tvg-logo="" group-title="FILMES | LANÇAMENTOS 2025",Filme Lançamentos 2025 Número 6 (2015)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="Filme Lançamentos 2025 Número 7 (2018)" tvg-logo="" group-title="FILMES | LANÇAMENTOS 2025",Filme Lançamentos 2025 Número 7 (2018)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4
+#EXTINF:-1 tvg-name="Filme Lançamentos 2025 Número 8 (2021)" tvg-logo="" group-title="FILMES | LANÇAMENTOS 2025",Filme Lançamentos 2025 Número 8 (2021)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4
+#EXTINF:-1 tvg-name="Filme Lançamentos 2025 Número 9 (2024)" tvg-logo="" group-title="FILMES | LANÇAMENTOS 2025",Filme Lançamentos 2025 Número 9 (2024)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4
+#EXTINF:-1 tvg-name="Filme Lançamentos 2025 Número 10 (2001)" tvg-logo="" group-title="FILMES | LANÇAMENTOS 2025",Filme Lançamentos 2025 Número 10 (2001)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="Filme Lançamentos 2025 Número 11 (2004)" tvg-logo="" group-title="FILMES | LANÇAMENTOS 2025",Filme Lançamentos 2025 Número 11 (2004)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4
+#EXTINF:-1 tvg-name="Filme Lançamentos 2025 Número 12 (2007)" tvg-logo="" group-title="FILMES | LANÇAMENTOS 2025",Filme Lançamentos 2025 Número 12 (2007)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4
+#EXTINF:-1 tvg-name="Filme Lançamentos 2025 Número 13 (2010)" tvg-logo="" group-title="FILMES | LANÇAMENTOS 2025",Filme Lançamentos 2025 Número 13 (2010)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4
+#EXTINF:-1 tvg-name="Filme Lançamentos 2025 Número 14 (2013)" tvg-logo="" group-title="FILMES | LANÇAMENTOS 2025",Filme Lançamentos 2025 Número 14 (2013)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="Filme Lançamentos 2025 Número 15 (2016)" tvg-logo="" group-title="FILMES | LANÇAMENTOS 2025",Filme Lançamentos 2025 Número 15 (2016)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4
+#EXTINF:-1 tvg-name="Casa das Correntes S01E01" tvg-logo="" group-title="SÉRIES | DRAMA",Casa das Correntes S01E01
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="Casa das Correntes S01E02" tvg-logo="" group-title="SÉRIES | DRAMA",Casa das Correntes S01E02
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4
+#EXTINF:-1 tvg-name="Casa das Correntes S01E03" tvg-logo="" group-title="SÉRIES | DRAMA",Casa das Correntes S01E03
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4
+#EXTINF:-1 tvg-name="Casa das Correntes S01E04" tvg-logo="" group-title="SÉRIES | DRAMA",Casa das Correntes S01E04
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4
+#EXTINF:-1 tvg-name="Casa das Correntes S01E05" tvg-logo="" group-title="SÉRIES | DRAMA",Casa das Correntes S01E05
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="Casa das Correntes S02E01" tvg-logo="" group-title="SÉRIES | DRAMA",Casa das Correntes S02E01
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="Casa das Correntes S02E02" tvg-logo="" group-title="SÉRIES | DRAMA",Casa das Correntes S02E02
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4
+#EXTINF:-1 tvg-name="Casa das Correntes S02E03" tvg-logo="" group-title="SÉRIES | DRAMA",Casa das Correntes S02E03
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4
+#EXTINF:-1 tvg-name="Casa das Correntes S02E04" tvg-logo="" group-title="SÉRIES | DRAMA",Casa das Correntes S02E04
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4
+#EXTINF:-1 tvg-name="Casa das Correntes S02E05" tvg-logo="" group-title="SÉRIES | DRAMA",Casa das Correntes S02E05
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="Série Teste Longa Com Nome Enorme Para Ver Rolagem S01E01" tvg-logo="" group-title="SÉRIES | DRAMA",Série Teste Longa Com Nome Enorme Para Ver Rolagem S01E01
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="Série Teste Longa Com Nome Enorme Para Ver Rolagem S01E02" tvg-logo="" group-title="SÉRIES | DRAMA",Série Teste Longa Com Nome Enorme Para Ver Rolagem S01E02
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4
+#EXTINF:-1 tvg-name="Série Teste Longa Com Nome Enorme Para Ver Rolagem S01E03" tvg-logo="" group-title="SÉRIES | DRAMA",Série Teste Longa Com Nome Enorme Para Ver Rolagem S01E03
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4
+#EXTINF:-1 tvg-name="Série Teste Longa Com Nome Enorme Para Ver Rolagem S01E04" tvg-logo="" group-title="SÉRIES | DRAMA",Série Teste Longa Com Nome Enorme Para Ver Rolagem S01E04
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4
+#EXTINF:-1 tvg-name="Série Teste Longa Com Nome Enorme Para Ver Rolagem S01E05" tvg-logo="" group-title="SÉRIES | DRAMA",Série Teste Longa Com Nome Enorme Para Ver Rolagem S01E05
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="Série Teste Longa Com Nome Enorme Para Ver Rolagem S02E01" tvg-logo="" group-title="SÉRIES | DRAMA",Série Teste Longa Com Nome Enorme Para Ver Rolagem S02E01
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="Série Teste Longa Com Nome Enorme Para Ver Rolagem S02E02" tvg-logo="" group-title="SÉRIES | DRAMA",Série Teste Longa Com Nome Enorme Para Ver Rolagem S02E02
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4
+#EXTINF:-1 tvg-name="Série Teste Longa Com Nome Enorme Para Ver Rolagem S02E03" tvg-logo="" group-title="SÉRIES | DRAMA",Série Teste Longa Com Nome Enorme Para Ver Rolagem S02E03
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4
+#EXTINF:-1 tvg-name="Série Teste Longa Com Nome Enorme Para Ver Rolagem S02E04" tvg-logo="" group-title="SÉRIES | DRAMA",Série Teste Longa Com Nome Enorme Para Ver Rolagem S02E04
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4
+#EXTINF:-1 tvg-name="Série Teste Longa Com Nome Enorme Para Ver Rolagem S02E05" tvg-logo="" group-title="SÉRIES | DRAMA",Série Teste Longa Com Nome Enorme Para Ver Rolagem S02E05
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="Os Brandão S01E01" tvg-logo="" group-title="SÉRIES | DRAMA",Os Brandão S01E01
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="Os Brandão S01E02" tvg-logo="" group-title="SÉRIES | DRAMA",Os Brandão S01E02
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4
+#EXTINF:-1 tvg-name="Os Brandão S01E03" tvg-logo="" group-title="SÉRIES | DRAMA",Os Brandão S01E03
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4
+#EXTINF:-1 tvg-name="Os Brandão S01E04" tvg-logo="" group-title="SÉRIES | DRAMA",Os Brandão S01E04
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4
+#EXTINF:-1 tvg-name="Os Brandão S01E05" tvg-logo="" group-title="SÉRIES | DRAMA",Os Brandão S01E05
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="Os Brandão S02E01" tvg-logo="" group-title="SÉRIES | DRAMA",Os Brandão S02E01
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-name="Os Brandão S02E02" tvg-logo="" group-title="SÉRIES | DRAMA",Os Brandão S02E02
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4
+#EXTINF:-1 tvg-name="Os Brandão S02E03" tvg-logo="" group-title="SÉRIES | DRAMA",Os Brandão S02E03
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4
+#EXTINF:-1 tvg-name="Os Brandão S02E04" tvg-logo="" group-title="SÉRIES | DRAMA",Os Brandão S02E04
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4
+#EXTINF:-1 tvg-name="Os Brandão S02E05" tvg-logo="" group-title="SÉRIES | DRAMA",Os Brandão S02E05
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4

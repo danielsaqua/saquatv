@@ -31,7 +31,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -44,6 +43,7 @@ import com.saquatv.app.AppViewModel
 import com.saquatv.app.Screen
 import com.saquatv.app.player.PlayerScreen
 import com.saquatv.app.ui.components.AppIcon
+import com.saquatv.app.ui.components.FocusMemory
 import com.saquatv.app.ui.components.Focusable
 import com.saquatv.app.ui.components.Logo
 import com.saquatv.app.ui.components.SaquaButton
@@ -115,11 +115,16 @@ private fun MainShell(vm: AppViewModel) {
 
     BackHandler(enabled = player == null && vm.backStack.size > 1) { vm.back() }
 
+    // Ao abrir o player guarda o item que estava em foco; ao fechar, devolve o foco a ele.
     var hadPlayer by remember { mutableStateOf(false) }
+    var savedFocus by remember { mutableStateOf<FocusRequester?>(null) }
     LaunchedEffect(player) {
+        if (player != null && !hadPlayer) savedFocus = FocusMemory.last
         if (player == null && hadPlayer) {
             delay(60)
-            runCatching { contentFocus.requestFocus() }
+            val target = savedFocus
+            val ok = target != null && runCatching { target.requestFocus() }.isSuccess
+            if (!ok) runCatching { contentFocus.requestFocus() }
         }
         hadPlayer = player != null
     }
@@ -132,7 +137,6 @@ private fun MainShell(vm: AppViewModel) {
                 .fillMaxSize()
                 .padding(start = if (showRail) 80.dp else 0.dp)
                 .focusRequester(contentFocus)
-                .focusRestorer()
                 .focusGroup(),
         ) {
             when (screen) {

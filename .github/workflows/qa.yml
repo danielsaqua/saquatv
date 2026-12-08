@@ -1,0 +1,97 @@
+# Teste automático: liga um emulador de Android TV, instala o saquaTV e simula o uso com o
+# controle remoto (roteiros em qa/run_scenarios.sh), primeiro com uma lista M3U e depois com
+# um servidor Xtream de mentira. Procura fechamentos/travamentos e tira fotos de cada tela.
+# As fotos ficam no branch "qa-results".
+name: QA no emulador
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: qa
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Compilar versão de teste
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Habilitar aceleração do emulador (KVM)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Servidor Xtream de teste
+        run: nohup python3 qa/mock_xtream.py > mock.log 2>&1 &
+
+      - name: Rodar roteiros no emulador de Android TV
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: android-tv
+          arch: x86
+          profile: tv_1080p
+          disable-animations: true
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            bash qa/run_scenarios.sh "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/qa/test.m3u" qa-out/m3u
+            adb shell pm clear com.saquatv.app
+            bash qa/run_scenarios.sh "http://10.0.2.2:8765/get.php?username=qa&password=qa&type=m3u_plus&output=mpegts" qa-out/xtream
+
+      - name: Relatório
+        if: always()
+        run: |
+          for f in qa-out/*/report.txt; do echo "######## $f"; cat "$f"; done
+
+      - name: Publicar fotos no branch qa-results
+        if: always()
+        run: |
+          pip install --quiet pillow
+          python3 - <<'PY'
+          import glob, os
+          from PIL import Image
+          for p in glob.glob('qa-out/*/*.png'):
+              try:
+                  im = Image.open(p).convert('RGB')
+                  im.thumbnail((1280, 720))
+                  im.save(p[:-4] + '.jpg', quality=72)
+              except Exception as e:
+                  print('falhou', p, e)
+              os.remove(p)
+          PY
+          cd qa-out
+          git init -q
+          git checkout -q -b qa-results
+          git add -A
+          git -c user.name="saquaTV QA" -c user.email="qa@saquatv.local" commit -q -m "QA ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" qa-results
+
+      - name: Falhar se houve fechamento
+        if: always()
+        run: |
+          total=0
+          for f in qa-out/*/crash_count; do total=$((total + $(cat "$f"))); done
+          echo "Problemas encontrados: $total"
+          [ "$total" -eq 0 ]
