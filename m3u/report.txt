@@ -1,0 +1,36 @@
+== Primeiro acesso: carregando a lista de teste
+✅ [primeiro-acesso] ok
+== Roteiro 1: canal em foco → menu → Ajustes → seta para a direita (bug relatado)
+✅ [canal-menu-ajustes-direita] ok
+== Roteiro 2: o mesmo vindo de cada tela do menu e voltando ao conteúdo
+✅ [menu-item-1] ok
+✅ [menu-item-2] ok
+✅ [menu-item-3] ok
+✅ [menu-item-4] ok
+✅ [menu-item-5] ok
+✅ [menu-item-6] ok
+== Roteiro 3: assistir canal ao vivo, trocar canal, lista, números, menu de áudio
+✅ [player-aovivo] ok
+== Roteiro 4: filmes, filtros, assistir, avançar e voltar
+✅ [filmes] ok
+== Roteiro 5: séries, temporadas, episódio, próximo episódio
+✅ [series] ok
+== Roteiro 6: favoritar (segurar OK) e abrir Favoritos
+✅ [favoritos] ok
+== Roteiro 7: esconder canais — categorias, escolher canais, voltar, salvar
+✅ [esconder-canais] ok
+== Roteiro 8: busca com teclado
+✅ [busca] ok
+== Roteiro 9: Ajustes, PIN, atualizar app, trocar lista e cancelar
+✅ [ajustes] ok
+== Roteiro 10: Voltar repetido em todas as telas (não pode fechar com erro)
+✅ [voltar] ok
+== Roteiro 11: macaco (milhares de teclas aleatórias do controle)
+arg="--throttle" mCurArgData="null" mNextArg=25 argwas="--throttle" nextarg="120"
+data="120"
+data="1234"
+Events injected: 4000
+## Network stats: elapsed time=271308ms (0ms mobile, 0ms wifi, 271308ms not connected)
+✅ [macaco] ok
+
+RESULTADO: 0 problema(s) encontrado(s)
