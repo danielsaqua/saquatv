@@ -43,8 +43,14 @@ jobs:
           name: saquaTV-1.0.${{ github.run_number }}
           path: saquaTV-*.apk
 
-      - name: Publicar em Releases (somente tags v*)
-        if: startsWith(github.ref, 'refs/tags/v')
+      # Cada build da branch main vira uma versão em Releases.
+      # O botão "Atualizar app" dentro do saquaTV busca a versão mais nova daqui.
+      - name: Publicar em Releases
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: saquaTV 1.0.${{ github.run_number }}
+          body: ${{ github.event.head_commit.message }}
+          make_latest: true
           files: saquaTV-*.apk

@@ -11,6 +11,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.saquatv.app.data.AppUpdater
 import com.saquatv.app.data.Category
 import com.saquatv.app.data.Channel
 import com.saquatv.app.data.EpgRepository
@@ -36,6 +37,16 @@ sealed interface AppState {
     data object Loading : AppState
     data object Ready : AppState
     data class Failed(val message: String) : AppState
+}
+
+sealed interface UpdateState {
+    data object Idle : UpdateState
+    data object Checking : UpdateState
+    data object UpToDate : UpdateState
+    data class Available(val release: AppUpdater.Release) : UpdateState
+    data class Downloading(val release: AppUpdater.Release, val progress: Float) : UpdateState
+    data class NeedsPermission(val release: AppUpdater.Release) : UpdateState
+    data class Failed(val message: String) : UpdateState
 }
 
 sealed interface Screen {
@@ -77,6 +88,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val repo = PlaylistRepository(app)
     private val epgRepo = EpgRepository(app)
     private val main = Handler(Looper.getMainLooper())
+    private val updater = AppUpdater(app)
+    var update by mutableStateOf<UpdateState>(UpdateState.Idle)
+        private set
 
     var state by mutableStateOf<AppState>(AppState.Starting)
 
@@ -154,6 +168,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         recomputeVisible()
         state = AppState.Ready
         loadEpg()
+        checkUpdate(silent = true)
     }
 
     /** Baixa a lista de novo (primeiro acesso, "Atualizar" ou troca de lista). */
@@ -236,6 +251,47 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val url = prefs.epgUrl.ifBlank { headerEpgUrl }
         if (url.isBlank()) return
         viewModelScope.launch { guide = epgRepo.load(url, library.live, force) }
+    }
+
+    // ------------------------------------------------------------------ atualização do app
+
+    /** Procura versão nova no GitHub. Em modo silencioso, só muda o estado se houver novidade. */
+    fun checkUpdate(silent: Boolean = false) {
+        if (update is UpdateState.Checking || update is UpdateState.Downloading) return
+        if (!silent) update = UpdateState.Checking
+        viewModelScope.launch {
+            update = try {
+                val r = updater.latest()
+                if (r != null && r.versionCode > BuildConfig.VERSION_CODE) UpdateState.Available(r)
+                else if (silent) UpdateState.Idle else UpdateState.UpToDate
+            } catch (e: Exception) {
+                if (silent) UpdateState.Idle else UpdateState.Failed("Não foi possível falar com o GitHub. Confira a internet.")
+            }
+        }
+    }
+
+    /** Baixa e abre o instalador. Se a TV ainda não permite instalar, abre a tela de permissão. */
+    fun installUpdate() {
+        val r = when (val u = update) {
+            is UpdateState.Available -> u.release
+            is UpdateState.NeedsPermission -> u.release
+            else -> return
+        }
+        if (!updater.canInstall()) {
+            update = UpdateState.NeedsPermission(r)
+            updater.openInstallPermissionSettings()
+            return
+        }
+        viewModelScope.launch {
+            update = UpdateState.Downloading(r, 0f)
+            try {
+                val file = updater.download(r) { p -> main.post { if (update is UpdateState.Downloading) update = UpdateState.Downloading(r, p) } }
+                update = UpdateState.Available(r)
+                updater.install(file)
+            } catch (e: Exception) {
+                update = UpdateState.Failed("O download da atualização falhou. Tente de novo.")
+            }
+        }
     }
 
     // ------------------------------------------------------------------ navegação

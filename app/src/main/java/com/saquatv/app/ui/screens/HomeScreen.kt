@@ -50,6 +50,7 @@ import com.saquatv.app.ui.components.Focusable
 import com.saquatv.app.ui.components.PosterArt
 import com.saquatv.app.ui.components.ProgressLine
 import com.saquatv.app.ui.components.SaquaButton
+import com.saquatv.app.ui.components.UpdateBanner
 import com.saquatv.app.ui.theme.C
 import com.saquatv.app.ui.theme.Grad
 import com.saquatv.app.ui.theme.Ic
@@ -124,6 +125,8 @@ fun HomeScreen(vm: AppViewModel) {
                 ClockText()
             }
         }
+
+        UpdateBanner(vm)
 
         if (vm.justLoaded) {
             Row(

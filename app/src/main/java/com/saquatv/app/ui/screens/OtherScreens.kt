@@ -33,7 +33,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.saquatv.app.AppViewModel
-import com.saquatv.app.BuildConfig
 import com.saquatv.app.PlayRequest
 import com.saquatv.app.Screen
 import com.saquatv.app.SearchResults
@@ -49,6 +48,7 @@ import com.saquatv.app.ui.components.PinDialog
 import com.saquatv.app.ui.components.SaquaButton
 import com.saquatv.app.ui.components.SearchField
 import com.saquatv.app.ui.components.Toggle
+import com.saquatv.app.ui.components.UpdateSection
 import com.saquatv.app.ui.theme.C
 import com.saquatv.app.ui.theme.Grad
 import com.saquatv.app.ui.theme.Ic
@@ -250,7 +250,9 @@ fun SettingsScreen(vm: AppViewModel) {
                 }
             }
             item {
-                Text("saquaTV ${BuildConfig.VERSION_NAME}", style = T.Small, modifier = Modifier.padding(start = 6.dp, top = 4.dp))
+                SettingsCard(Ic.Refresh, Grad.Home, "Atualizar o app", "Versões novas chegam direto do GitHub") {
+                    UpdateSection(vm)
+                }
             }
         }
 

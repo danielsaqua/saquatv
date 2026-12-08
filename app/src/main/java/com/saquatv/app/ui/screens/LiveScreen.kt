@@ -46,6 +46,9 @@ import com.saquatv.app.data.Channel
 import com.saquatv.app.data.LibraryBuilder
 import com.saquatv.app.player.PreviewVideo
 import com.saquatv.app.ui.components.ChannelLogo
+import com.saquatv.app.ui.components.FiltersButton
+import com.saquatv.app.ui.components.OptionGroup
+import com.saquatv.app.ui.components.OptionsDialog
 import com.saquatv.app.ui.components.FitText
 import com.saquatv.app.ui.components.cleanCategory
 import com.saquatv.app.ui.components.Chip
@@ -83,6 +86,8 @@ fun LiveScreen(vm: AppViewModel) {
     var selected by rememberSaveable { mutableStateOf(ALL) }
     var query by rememberSaveable { mutableStateOf("") }
     var filters by remember { mutableStateOf(LiveFilters()) }
+    var showFilters by remember { mutableStateOf(false) }
+    val filtersActive = listOf(filters.hd, filters.guide, filters.az).count { it }
     var focusedChannel by remember { mutableStateOf<Channel?>(null) }
     var previewChannel by remember { mutableStateOf<Channel?>(null) }
     var showManage by remember { mutableStateOf(false) }
@@ -141,27 +146,35 @@ fun LiveScreen(vm: AppViewModel) {
                         itemsIndexed(cats, key = { _, c -> "c:" + c.name }) { _, c ->
                             CategoryRow(cleanCategory(c.name), c.items.size, selected == c.name) { selected = c.name }
                         }
+                        item(key = "__manage__") {
+                            Focusable(
+                                onClick = { if (vm.pinEnabled && vm.hasPin) askPin = true else showManage = true },
+                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(min = 44.dp),
+                                shape = RoundedCornerShape(12.dp), background = Color(0x14141826), focusedBackground = Color.White,
+                                focusedScale = 1.03f,
+                            ) { _ ->
+                                Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Icon(Ic.EyeOff, null, tint = C.Ink2, modifier = Modifier.size(16.dp))
+                                    Text("Esconder ou mostrar canais", style = T.Title.copy(fontSize = 13.5.sp, color = C.Ink2))
+                                }
+                            }
+                        }
                     }
                 }
             }
 
             // ------------------------------------------------ canais
             Column(Modifier.width(345.dp).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(title, style = T.H1, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text("${channels.size} canais", style = T.Small)
-                    }
-                    SaquaButton("Gerenciar", {
-                        if (vm.pinEnabled && vm.hasPin) askPin = true else showManage = true
-                    }, icon = Ic.EyeOff)
+                Column(Modifier.padding(start = 4.dp)) {
+                    Text(title, style = T.H1, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        "${channels.size} canais" + if (filtersActive > 0) " · com filtro" else "",
+                        style = T.Small.copy(color = if (filtersActive > 0) C.Accent else C.Muted, fontWeight = FontWeight.SemiBold),
+                    )
                 }
-                SearchField(query, { query = it }, "Buscar canal ou programa…", Modifier.fillMaxWidth())
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Chip("Todos", !filters.hd && !filters.guide && !filters.favs, { filters = LiveFilters(az = filters.az) })
-                    Chip("HD/4K", filters.hd, { filters = filters.copy(hd = !filters.hd) })
-                    Chip("Com guia", filters.guide, { filters = filters.copy(guide = !filters.guide) })
-                    Chip("A–Z", filters.az, { filters = filters.copy(az = !filters.az) })
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    SearchField(query, { query = it }, "Buscar canal…", Modifier.weight(1f))
+                    FiltersButton(filtersActive) { showFilters = true }
                 }
                 val listState = rememberLazyListState()
                 LaunchedEffect(selected, query, filters) { listState.scrollToItem(0) }
@@ -188,7 +201,6 @@ fun LiveScreen(vm: AppViewModel) {
 
             // ------------------------------------------------ prévia + guia
             Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { ClockText() }
                 Box(
                     Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(20.dp)).background(Color(0xFF1A2233)),
                 ) {
@@ -232,7 +244,6 @@ fun LiveScreen(vm: AppViewModel) {
                 Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     KeyHint("OK", "assistir em tela cheia")
                     KeyHint("Segurar OK", "favoritar o canal")
-                    KeyHint("◀", "voltar às categorias")
                 }
             }
         }
@@ -246,6 +257,18 @@ fun LiveScreen(vm: AppViewModel) {
             )
         }
         if (showManage) ManageChannelsDialog(vm) { showManage = false }
+        if (showFilters) {
+            OptionsDialog(
+                "Filtrar canais",
+                listOf(
+                    OptionGroup("Qualidade", listOf("Todos os canais", "Só HD e 4K"), if (filters.hd) 1 else 0) { filters = filters.copy(hd = it == 1) },
+                    OptionGroup("Guia de programação", listOf("Todos os canais", "Só com programação"), if (filters.guide) 1 else 0) { filters = filters.copy(guide = it == 1) },
+                    OptionGroup("Ordenar", listOf("Ordem da lista", "Nome (A–Z)"), if (filters.az) 1 else 0) { filters = filters.copy(az = it == 1) },
+                ),
+                onReset = { filters = LiveFilters() },
+                onClose = { showFilters = false },
+            )
+        }
     }
 }
 
