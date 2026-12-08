@@ -244,8 +244,9 @@ fun SeriesScreen(vm: AppViewModel) {
                 PosterCard(
                     focusRequester = if (i == 0) firstItem else null,
                     title = s.name, image = s.cover,
-                    caption = listOfNotNull(s.year.takeIf { it > 0 }?.toString(), "${s.episodeCount} ep.").joinToString(" · "),
-                    badge = if (s.seasons.size == 1) "1 temporada" else "${s.seasons.size} temporadas",
+                    caption = listOfNotNull(s.year.takeIf { it > 0 }?.toString(), if (s.episodeCount > 0) "${s.episodeCount} ep." else null)
+                        .joinToString(" · ").ifEmpty { s.group },
+                    badge = when (s.seasons.size) { 0 -> null; 1 -> "1 temporada"; else -> "${s.seasons.size} temporadas" },
                     favorite = s.id in favs,
                     onClick = { vm.navigate(Screen.SeriesDetail(s.key)) }, onLong = { vm.toggleFavorite(s.id) },
                 )

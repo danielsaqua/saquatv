@@ -33,8 +33,8 @@ class PlaylistRepository(private val context: Context) {
 
         val http: OkHttpClient by lazy {
             OkHttpClient.Builder()
-                .connectTimeout(20, TimeUnit.SECONDS)
-                .readTimeout(60, TimeUnit.SECONDS)
+                .connectTimeout(30, TimeUnit.SECONDS)
+                .readTimeout(180, TimeUnit.SECONDS)
                 .followRedirects(true)
                 .followSslRedirects(true)
                 .retryOnConnectionFailure(true)
@@ -51,6 +51,45 @@ class PlaylistRepository(private val context: Context) {
     suspend fun download(source: String, onProgress: (LoadProgress) -> Unit): ParseResult =
         withContext(Dispatchers.IO) {
             onProgress(LoadProgress(stage = 0))
+            // Link Xtream: tenta a API (rápida); se falhar, cai para o M3U normal.
+            val xtream = XtreamApi.from(source)
+            var apiError: Exception? = null
+            if (xtream != null) {
+                try {
+                    var last = 0L
+                    val r = xtream.loadAll { n ->
+                        val now = System.nanoTime()
+                        if (now - last > 120_000_000L) { last = now; onProgress(LoadProgress(stage = 1, items = n)) }
+                    }
+                    onProgress(LoadProgress(stage = 2, items = r.entries.size))
+                    return@withContext r
+                } catch (e: Exception) {
+                    apiError = e
+                }
+            }
+            try {
+                downloadM3u(source, onProgress)
+            } catch (e: Exception) {
+                throw if (apiError != null) IOException(friendly(apiError)) else IOException(friendly(e))
+            }
+        }
+
+    fun seriesSeasons(seriesId: String): List<Season> {
+        val api = XtreamApi.from(prefsUrl()) ?: return emptyList()
+        return api.seasons(seriesId)
+    }
+
+    private fun prefsUrl() = context.getSharedPreferences("saquatv", Context.MODE_PRIVATE).getString("pl_url", "") ?: ""
+
+    private fun friendly(e: Exception): String = when (e) {
+        is java.net.SocketTimeoutException -> "O servidor demorou demais para responder. Tente de novo em instantes."
+        is java.net.UnknownHostException -> "Endereço do servidor não encontrado. Confira o link e a internet da TV."
+        is java.net.ConnectException -> "Não foi possível conectar ao servidor. Confira o link e a internet da TV."
+        else -> e.message ?: "Não foi possível carregar a lista."
+    }
+
+    private fun downloadM3u(source: String, onProgress: (LoadProgress) -> Unit): ParseResult {
+        run {
             val (stream, total) = open(source)
             val counting = CountingStream(stream)
             var lastReport = 0L
@@ -73,8 +112,9 @@ class PlaylistRepository(private val context: Context) {
                     movies = result.entries.count { it.kind == Kind.MOVIE },
                 )
             )
-            result
+            return result
         }
+    }
 
     suspend fun save(result: ParseResult) = withContext(Dispatchers.IO) { cache.write(result) }
 

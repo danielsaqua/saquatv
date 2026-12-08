@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -52,10 +53,24 @@ import com.saquatv.app.ui.theme.glass
 
 @Composable
 fun SeriesDetailScreen(vm: AppViewModel, key: String) {
-    val series = vm.library.seriesByKey[key]
-    if (series == null) {
+    val initial = vm.seriesFor(key)
+    if (initial == null) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text("Série não encontrada.", style = T.H2) }
         return
+    }
+    var series by remember(key) { mutableStateOf(initial) }
+    var loadError by remember(key) { mutableStateOf<String?>(null) }
+    var attempt by remember(key) { mutableIntStateOf(0) }
+    LaunchedEffect(key, attempt) {
+        if (series.needsEpisodes) {
+            loadError = null
+            try {
+                vm.ensureEpisodes(key)?.let { series = it }
+                if (series.seasons.isEmpty()) loadError = "Esta série ainda não tem episódios no servidor."
+            } catch (e: Exception) {
+                loadError = "Não foi possível carregar os episódios. Aperte OK em \"Tentar de novo\"."
+            }
+        }
     }
     val all = remember(series) { series.seasons.flatMap { it.episodes } }
     val last = vm.history.firstOrNull { it.seriesKey == key }
@@ -65,7 +80,11 @@ fun SeriesDetailScreen(vm: AppViewModel, key: String) {
     }
     var resumeFor by remember { mutableStateOf<Pair<Episode, Long>?>(null) }
     val playFocus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { runCatching { playFocus.requestFocus() } }
+    // O botão principal muda (carregando → assistir), então o foco é pedido de novo a cada troca.
+    LaunchedEffect(all.isNotEmpty(), loadError) { runCatching { playFocus.requestFocus() } }
+    LaunchedEffect(continueEp) {
+        continueEp?.let { e -> series.seasons.indexOfFirst { it.number == e.season }.takeIf { it >= 0 }?.let { seasonIdx = it } }
+    }
 
     fun start(ep: Episode, position: Long) {
         val idx = all.indexOf(ep).coerceAtLeast(0)
@@ -77,7 +96,7 @@ fun SeriesDetailScreen(vm: AppViewModel, key: String) {
     }
 
     val fav = series.id in vm.favorites
-    val season = series.seasons.getOrNull(seasonIdx) ?: series.seasons.first()
+    val season = series.seasons.getOrNull(seasonIdx) ?: series.seasons.firstOrNull()
 
     Box(Modifier.fillMaxSize()) {
         // Fundo: capa grande à direita, dissolvendo no fundo claro.
@@ -101,17 +120,21 @@ fun SeriesDetailScreen(vm: AppViewModel, key: String) {
                 Text(
                     listOfNotNull(
                         series.year.takeIf { it > 0 }?.toString(),
-                        if (series.seasons.size == 1) "1 temporada" else "${series.seasons.size} temporadas",
-                        "${series.episodeCount} episódios",
-                    ).joinToString(" · "),
+                        when (series.seasons.size) { 0 -> null; 1 -> "1 temporada"; else -> "${series.seasons.size} temporadas" },
+                        series.episodeCount.takeIf { it > 0 }?.let { "$it episódios" },
+                    ).joinToString(" · ").ifEmpty { series.group },
                     style = T.Small.copy(color = C.Muted, fontWeight = FontWeight.SemiBold),
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
-                    val target = continueEp ?: all.first()
-                    SaquaButton(
-                        if (continueEp != null) "Continuar T${target.season}:E${target.number}" else "Assistir T${target.season}:E${target.number}",
-                        { open(target) }, icon = Ic.Play, primary = true, focusRequester = playFocus,
-                    )
+                    val target = continueEp ?: all.firstOrNull()
+                    when {
+                        target != null -> SaquaButton(
+                            if (continueEp != null) "Continuar T${target.season}:E${target.number}" else "Assistir T${target.season}:E${target.number}",
+                            { open(target) }, icon = Ic.Play, primary = true, focusRequester = playFocus,
+                        )
+                        loadError != null -> SaquaButton("Tentar de novo", { attempt++ }, icon = Ic.Refresh, primary = true, focusRequester = playFocus)
+                        else -> SaquaButton("Carregando episódios…", {}, primary = true, focusRequester = playFocus)
+                    }
                     SaquaButton(
                         if (fav) "Favorita" else "Favoritar", { vm.toggleFavorite(series.id) },
                         icon = if (fav) Ic.StarFilled else Ic.Star, iconTint = Color(0xFFFFB020),
@@ -119,7 +142,15 @@ fun SeriesDetailScreen(vm: AppViewModel, key: String) {
                 }
             }
 
-            Row(
+            if (season == null) {
+                Row(
+                    Modifier.glass(RoundedCornerShape(16.dp)).padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    if (loadError == null) CircularProgressIndicator(color = C.Accent, strokeWidth = 3.dp, modifier = Modifier.size(18.dp))
+                    Text(loadError ?: "Buscando temporadas e episódios no servidor…", style = T.Body.copy(color = C.Ink))
+                }
+            } else Row(
                 Modifier.glass(RoundedCornerShape(16.dp)).padding(4.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
@@ -144,7 +175,7 @@ fun SeriesDetailScreen(vm: AppViewModel, key: String) {
 
             val rowState = rememberLazyListState()
             LaunchedEffect(seasonIdx) { rowState.scrollToItem(0) }
-            LazyRow(
+            if (season != null) LazyRow(
                 state = rowState,
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
                 contentPadding = PaddingValues(end = 32.dp, top = 6.dp, bottom = 10.dp, start = 4.dp),

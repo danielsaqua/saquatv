@@ -16,6 +16,8 @@ data class Entry(
     val kind: Kind,
     val userAgent: String = "",
     val referrer: String = "",
+    /** Id da série no servidor Xtream (episódios carregados ao abrir a série). */
+    val seriesId: String = "",
 )
 
 @Immutable
@@ -46,9 +48,12 @@ data class Series(
     val group: String,
     val year: Int,
     val seasons: List<Season>,
+    val xtreamId: String = "",
 ) {
     val id: String = "series:$key"
     val episodeCount: Int = seasons.sumOf { it.episodes.size }
+    /** Série de servidor Xtream cujos episódios ainda não foram buscados. */
+    val needsEpisodes: Boolean get() = seasons.isEmpty() && xtreamId.isNotEmpty()
 }
 
 @Immutable

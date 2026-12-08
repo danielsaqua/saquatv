@@ -155,7 +155,10 @@ fun HomeScreen(vm: AppViewModel) {
                 listOf(Color(0xFFC9B8FF), Color(0xFF7A5CFF), Color(0xFF2B1F7A)), Modifier.weight(1f),
             ) { vm.navigate(Screen.Movies) }
             HomeTile(
-                "Séries", "${nf.format(lib.series.size)} séries · ${nf.format(lib.episodeCount)} episódios", Ic.Series, Grad.Series,
+                "Séries",
+                if (lib.episodeCount > 0) "${nf.format(lib.series.size)} séries · ${nf.format(lib.episodeCount)} episódios"
+                else "${nf.format(lib.series.size)} séries · ${lib.seriesCategories.size} categorias",
+                Ic.Series, Grad.Series,
                 listOf(Color(0xFFB8F2E6), Color(0xFF3CC6C0), Color(0xFF0E5E8C)), Modifier.weight(1f),
             ) { vm.navigate(Screen.Series) }
         }

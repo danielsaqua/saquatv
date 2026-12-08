@@ -18,6 +18,7 @@ object LibraryBuilder {
         class SeriesAcc(val name: String, val group: String) {
             var cover = ""
             var year = 0
+            var xtreamId = ""
             val seasons = HashMap<Int, MutableList<Episode>>()
             var autoNumber = 0
         }
@@ -39,7 +40,15 @@ object LibraryBuilder {
                     movies += m
                     movieGroups.getOrPut(e.group) { ArrayList() }.add(m)
                 }
-                Kind.SERIES -> {
+                Kind.SERIES -> if (e.seriesId.isNotEmpty()) {
+                    // Série vinda da API Xtream: só o cabeçalho; episódios vêm depois.
+                    val (seriesName, year) = cleanTitle(e.name)
+                    val key = e.group + "|" + normalize(seriesName) + "#" + e.seriesId
+                    val acc = seriesAcc.getOrPut(key) { SeriesAcc(seriesName, e.group) }
+                    acc.cover = e.logo
+                    acc.year = year
+                    acc.xtreamId = e.seriesId
+                } else {
                     val parsed = Episodes.parse(e.name)
                     val rawSeriesName = parsed?.series ?: e.name
                     val (seriesName, year) = cleanTitle(rawSeriesName)
@@ -62,7 +71,7 @@ object LibraryBuilder {
             val seasons = acc.seasons.entries
                 .sortedBy { it.key }
                 .map { (n, eps) -> Season(n, eps.sortedBy { it.number }.distinctBy { it.number to it.entry.url }) }
-            val s = Series(key, acc.name, acc.cover, acc.group, acc.year, seasons)
+            val s = Series(key, acc.name, acc.cover, acc.group, acc.year, seasons, acc.xtreamId)
             seriesList += s
             seriesGroups.getOrPut(acc.group) { ArrayList() }.add(s)
         }

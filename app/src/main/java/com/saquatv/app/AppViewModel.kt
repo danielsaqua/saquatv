@@ -6,6 +6,7 @@ import android.os.Looper
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
@@ -120,6 +121,19 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
 
     private var headerEpgUrl = ""
+    private val fullSeries = mutableStateMapOf<String, Series>()
+
+    /** A série com episódios, se já carregados (servidores Xtream carregam ao abrir). */
+    fun seriesFor(key: String): Series? = fullSeries[key] ?: library.seriesByKey[key]
+
+    suspend fun ensureEpisodes(key: String): Series? {
+        val s = seriesFor(key) ?: return null
+        if (!s.needsEpisodes) return s
+        val seasons = withContext(Dispatchers.IO) { repo.seriesSeasons(s.xtreamId) }
+        val full = s.copy(seasons = seasons)
+        fullSeries[key] = full
+        return full
+    }
     private var searchIndex: Map<String, String> = emptyMap()
 
     init { start() }
@@ -160,6 +174,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 library = lib
                 withContext(Dispatchers.Default) { buildSearchIndex(lib) }
                 recomputeVisible()
+                fullSeries.clear()
                 justLoaded = true
                 backStack.clear(); backStack.add(Screen.Home)
                 state = AppState.Ready
@@ -321,13 +336,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Abre um item de "Continuar assistindo" com a lista certa (episódios seguem em sequência). */
     fun resumeHistory(item: HistoryItem) {
         if (item.kind == Kind.SERIES) {
-            val s = library.seriesByKey[item.seriesKey]
-            if (s != null) {
-                val eps = s.seasons.flatMap { it.episodes }
-                val idx = eps.indexOfFirst { it.entry.url == item.url }.coerceAtLeast(0)
-                play(PlayRequest(eps.map { episodePlayable(s, it) }, idx, live = false, startPosition = item.position))
-                return
+            viewModelScope.launch {
+                val s = runCatching { ensureEpisodes(item.seriesKey) }.getOrNull()
+                val eps = s?.seasons?.flatMap { it.episodes }.orEmpty()
+                if (s != null && eps.isNotEmpty()) {
+                    val idx = eps.indexOfFirst { it.entry.url == item.url }.coerceAtLeast(0)
+                    play(PlayRequest(eps.map { episodePlayable(s, it) }, idx, live = false, startPosition = item.position))
+                } else {
+                    val p = Playable(item.id, item.title, item.subtitle, item.url, "", "", item.image, item.kind, item.seriesKey)
+                    play(PlayRequest(listOf(p), 0, live = false, startPosition = item.position))
+                }
             }
+            return
         }
         val movie = library.movies.firstOrNull { it.entry.url == item.url }
         val p = movie?.let { moviePlayable(it) } ?: Playable(item.id, item.title, item.subtitle, item.url, "", "", item.image, item.kind)

@@ -111,7 +111,7 @@ private fun SeriesRow(vm: AppViewModel, series: List<Series>, first: FocusReques
             val s = series[i]
             Box(Modifier.width(104.dp)) {
                 PosterCard(
-                    s.name, s.cover, "${s.seasons.size} temp. · ${s.episodeCount} ep.", null, s.id in vm.favorites,
+                    s.name, s.cover, if (s.episodeCount > 0) "${s.seasons.size} temp. · ${s.episodeCount} ep." else s.group, null, s.id in vm.favorites,
                     onClick = { vm.navigate(Screen.SeriesDetail(s.key)) }, onLong = { vm.toggleFavorite(s.id) },
                     focusRequester = if (i == 0) first else null,
                 )

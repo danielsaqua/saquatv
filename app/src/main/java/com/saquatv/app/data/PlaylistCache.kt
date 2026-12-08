@@ -17,7 +17,7 @@ class PlaylistCache(private val file: File) {
 
     private companion object {
         const val MAGIC = 0x53415155 // "SAQU"
-        const val VERSION = 2
+        const val VERSION = 3
         val KINDS = Kind.entries.toTypedArray()
     }
 
@@ -41,6 +41,7 @@ class PlaylistCache(private val file: File) {
                 out.writeByte(e.kind.ordinal)
                 out.writeStr(e.userAgent)
                 out.writeStr(e.referrer)
+                out.writeStr(e.seriesId)
             }
         }
         if (!tmp.renameTo(file)) {
@@ -70,6 +71,7 @@ class PlaylistCache(private val file: File) {
                         kind = KINDS[input.readByte().toInt()],
                         userAgent = input.readUTF(),
                         referrer = input.readUTF(),
+                        seriesId = input.readUTF(),
                     )
                 }
                 ParseResult(list, epg)
