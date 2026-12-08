@@ -1,0 +1,12 @@
+<resources>
+    <style name="Theme.SaquaTV" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/saqua_bg</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:colorAccent">@color/saqua_accent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <color name="saqua_bg">#FFF2F3F9</color>
+    <color name="saqua_accent">#FF5B4BFF</color>
+</resources>

@@ -1,0 +1,50 @@
+# Compila o saquaTV no GitHub e disponibiliza o APK para download.
+# Roda a cada envio (push) e também pelo botão "Run workflow" na aba Actions.
+# Ao criar uma tag como v1.0.0, o APK também é publicado em "Releases".
+name: Build APK
+
+on:
+  push:
+    branches: [ "**" ]
+    tags: [ "v*" ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Permissão do gradlew
+        run: chmod +x gradlew
+
+      - name: Compilar APK
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Renomear APK
+        run: cp app/build/outputs/apk/release/app-release.apk saquaTV.apk
+
+      - name: Enviar APK (aba Actions › Artifacts)
+        uses: actions/upload-artifact@v4
+        with:
+          name: saquaTV-apk
+          path: saquaTV.apk
+
+      - name: Publicar em Releases (somente tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: saquaTV.apk
